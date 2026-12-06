@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa nadležnosti Novi Beograd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical system map for people hunting faults in public institutions
+   IDEA a transit-authority network map of the state: organs are stations, a problem or an idea is a route through them
+   PICTURE the level × branch grid of 62 organs with the chosen item drawn as a route with numbered stops
+   COLOUR white ground, Serbian-flag blue #0c4076 for structure, red #c6363c for problems and faults, green #1d7a4a for ideas, amber for audit findings
+   TYPE Inter Tight 700 for titles + Inter for text
+   LAYOUT laptop: title strip, list left and map right, route and organ detail below, then the audit; phone: stacked, map scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1420);--ink:light-dark(#0f1b2a,#e4ebf3);--mute:light-dark(#566577,#9fb0c2);--blue:light-dark(#0c4076,#7fb0ec);--red:light-dark(#c6363c,#ff6b6f);--green:light-dark(#1d7a4a,#5fd39a);--warn:light-dark(#b86e00,#f2b14a);--card:light-dark(#ffffff,#13202f);--line:light-dark(#c9d5e3,#2d3f54);--z0:light-dark(#eef3fa,#101b29);--z1:light-dark(#e3ecf7,#132235);--strip:light-dark(#0c4076,#0a2a4f);--chip:light-dark(#f2f5f9,#18283a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px;text-wrap:balance}
+h3{font-size:19px;margin-bottom:6px}
+h4{font-size:15px;margin:14px 0 4px}
+a{color:var(--blue)}
+.band{padding:clamp(22px,3vw,44px) max(4vw,16px)}
+.top{background:var(--strip);color:#fff;padding-bottom:22px}
+.top p{max-width:72ch;margin:10px 0 0;color:#d7e4f4}
+.top small{display:block;margin-top:10px;color:#b4c9e2;font-size:13px}
+.app{display:grid;grid-template-columns:minmax(240px,290px) minmax(0,1fr);gap:24px;padding-top:24px}
+.probs label{font-weight:600;display:block;margin-bottom:6px}
+input[type=search]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+.tabs{display:flex;gap:4px;margin-top:8px}
+.tabs button{flex:1;font:inherit;font-size:14px;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#plist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;max-height:640px;overflow:auto}
+#plist button{width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.3;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:8px;padding:9px 10px;min-height:44px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center}
+#plist button:hover{background:var(--chip)}
+#plist button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+#plist button.idea[aria-pressed=true]{background:var(--green)}
+#plist small{font-size:12px;opacity:.75;white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:8px}
+.bar label{display:flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer;min-height:32px}
+.bar input{width:18px;height:18px;accent-color:var(--blue)}
+.lg{display:inline-flex;gap:6px;align-items:center}
+.lg i{display:inline-block;width:26px;border-top:2px solid var(--blue)}
+.lg b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--warn)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#map{display:block}
+#map text{font-family:Inter,sans-serif}
+#map .nd{cursor:pointer}
+#map .nd:hover rect{stroke:var(--blue)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-top:8px}
+.kind{display:inline-block;font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:20px;color:#fff;background:var(--red);margin-bottom:8px}
+.kind.idea{background:var(--green)}
+.steps{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--rc,var(--red));color:#fff;font:600 13px/26px Inter,sans-serif;text-align:center}
+.steps button,.lnk{font:inherit;font-weight:600;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.role{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--chip);color:var(--mute);margin-right:6px;white-space:nowrap}
+.law{font-size:14px;color:var(--mute)}
+.bad{color:var(--red)}
+.bugs{margin-top:18px;display:grid;gap:10px}
+.bug{border-left:3px solid var(--red);padding:8px 12px;background:color-mix(in srgb,var(--red) 7%,var(--bg))}
+.bug b{color:var(--red);font-size:13px;display:block}
+.panel{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--card);align-self:start}
+.panel dl,.fn dl{margin:10px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14px}
+.panel dt{color:var(--mute)}
+.panel dd{margin:0}
+.chain{font-size:14px;line-height:1.7}
+.chain span{white-space:nowrap}
+.rel,.duty{font-size:14px;margin:4px 0 0;padding-left:18px}
+.duty li{margin-bottom:6px}
+.chip{display:inline-block;font-size:12px;padding:0 7px;border-radius:20px;background:var(--chip);color:var(--ink);white-space:nowrap;margin-left:4px}
+.chip.no{background:color-mix(in srgb,var(--red) 14%,var(--bg));color:var(--red)}
+.chip.q{background:color-mix(in srgb,var(--warn) 16%,var(--bg));color:var(--warn)}
+.fn{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.flag{color:var(--red);font-size:13px;margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin:6px 0 26px}
+.how div{border-top:3px solid var(--blue);padding-top:10px}
+.how p{margin:4px 0 0;font-size:15px}
+.lintg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.lc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card)}
+.lc header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lc h3{font-size:17px}
+.lc .n{font:700 26px "Inter Tight",sans-serif;color:var(--warn);white-space:nowrap}
+.lc p{margin:4px 0 8px;font-size:14px;color:var(--mute)}
+.lc ul{margin:0;padding-left:18px;font-size:14px;max-height:260px;overflow:auto}
+.lc li{margin-bottom:4px}
+.tag{font-size:12px;color:var(--mute);margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.next{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.next ol{margin:0;padding-left:22px}
+.next li{margin-bottom:8px}
+.src{font-size:14px;padding-left:18px}
+.src a{overflow-wrap:anywhere}
+footer{font-size:13px;color:var(--mute);padding-top:0}
+@media(max-width:860px){.app,.two,.next,.how{grid-template-columns:minmax(0,1fr)}#plist{max-height:260px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <h1>Mapa nadležnosti: Novi Beograd</h1>
+  <p>Organi Republike, Grada Beograda i GO Novi Beograd na jednoj šemi, sa odgovornostima i funkcijama. Izaberi problem ili ideju i videćeš putanju kroz sistem. Ispod mape je automatska provera arhitekture, koja nalazi bagove i bez ijedne prijave.</p>
+  <small>Nacrt v0.2. Organi sa isprekidanim okvirom i rokovi označeni kao neprovereni tek treba proveriti u propisima.</small>
+</header>
+
+<main class="band app">
+  <aside class="probs">
+    <label for="q">Problem ili ideja</label>
+    <input id="q" type="search" placeholder="npr. smeće, lift, budžet" autocomplete="off">
+    <div class="tabs" id="tabs"><button data-f="sve" aria-pressed="true">Sve</button><button data-f="problem" aria-pressed="false">Problemi</button><button data-f="ideja" aria-pressed="false">Ideje</button></div>
+    <ul id="plist"></ul>
+  </aside>
+  <section aria-label="Šema organa">
+    <div class="bar">
+      <label><input type="checkbox" id="all"> Sve veze</label>
+      <label><input type="checkbox" id="lintc" checked> Nalazi provere</label>
+      <span class="lg"><i style="border-color:var(--red);border-top-width:4px"></i>problem</span>
+      <span class="lg"><i style="border-color:var(--green);border-top-width:4px"></i>ideja</span>
+      <span class="lg"><i></i>bira, imenuje, rukovodi</span>
+      <span class="lg"><i style="border-top-style:dashed"></i>nadzor, kontrola, žalba</span>
+      <span class="lg"><i style="border-top-style:dotted"></i>prijave, novac</span>
+      <span class="lg"><b></b>nalaz provere</span>
+    </div>
+    <div class="scroll" id="wrap"><svg id="map" role="img" aria-label="Šema organa vlasti po nivoima i granama, sa putanjom izabranog problema ili ideje"></svg></div>
+  </section>
+</main>
+
+<section class="band two">
+  <div id="route"><p>Učitavam podatke…</p></div>
+  <div class="panel" id="detail"></div>
+</section>
+
+<section class="band" id="provera">
+  <h2>Problem je simptom, a bug je uzrok u strukturi</h2>
+  <div class="how">
+    <div><h3>1. Statička provera</h3><p>Bez ijedne prijave proveravamo pravila koja zdrava arhitektura mora da poštuje: svaki organ ima nadzor, svaka obaveza ima rok i posledicu, svaka funkcija ima način razrešenja, svaki problem ima jednog vlasnika. Nalazi ispod računaju se automatski iz podataka.</p></div>
+    <div><h3>2. Grupisanje simptoma</h3><p>Kad se mnogo prijava slije u isti organ ili zapne na istoj predaji između dva organa, uzrok je u tom čvoru ili toj vezi, a ne u pojedinačnom slučaju. Za ovo treba 20–30 stvarnih slučajeva.</p></div>
+    <div><h3>3. Testovi</h3><p>Pošaljemo kontrolnu prijavu ili zahtev za informacije i merimo da li je odgovor stigao u roku. Ideja koja nema gde da uđe u sistem je takođe test koji je pao.</p></div>
+  </div>
+  <div class="lintg" id="lint"></div>
+</section>
+
+<section class="band">
+  <h2>Četiri vrste bagova traže različite popravke</h2>
+  <div id="bugtypes"></div>
+</section>
+
+<section class="band next">
+  <div>
+    <h2>Sledeći koraci</h2>
+    <ol>
+      <li>Proveriti rokove označene kao neprovereni i organe sa isprekidanim okvirom, pre svega podelu komunalne inspekcije između Grada i GO.</li>
+      <li>Za svaki nalaz provere odlučiti da li je stvarni bag ili samo nedostaje podatak u modelu.</li>
+      <li>Provući 20–30 stvarnih prijava i ideja građana Novog Beograda kroz mapu i zabeležiti gde je svaka zapela.</li>
+      <li>Dodati nosioce funkcija (samo u službenom svojstvu) i mandate, da odgovornost dobije ime i datum.</li>
+      <li>Otvoriti mapu NVO i mesnim zajednicama: stavka dobija status i preuzimaoca, kao u sistemu za praćenje grešaka.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Izvori</h2>
+    <ul class="src" id="src"></ul>
+  </div>
+</section>
+<footer class="band">Ovo je radni model, a ne pravni savet. Pre zvanične upotrebe proveriti nadležnosti i rokove u važećim propisima.</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const wrap=$('wrap'),svg=$('map');
+const HIER=new Set(['bira','imenuje','rukovodi','osniva','predlaze','poverava']);
+const CTRL=new Set(['nadzire','kontrolise','zalba','sudi','koordinira']);
+const CHAIN=new Set(['bira','imenuje','rukovodi','osniva','nadzire']);
+const COLS=['Predstavnička','Izvršna','Uprava i inspekcije','Javna preduzeća','Kontrola','Pravosuđe i policija'];
+const EMPTY='<h3>Klikni na organ</h3><p class="law">Videćeš nadležnost, odgovornosti sa rokovima i posledicama, funkcije (ko bira, ko razrešava) i lanac odgovornosti do birača.</p>';
+let D=null,N={},prob=null,sel=null,flt='sve',pos={},L={flag:new Set()};
+
+function full(n){const vs=(n.k||[]).map(k=>D.vrste[k]).filter(Boolean);return{odg:[...vs.flatMap(v=>v.odg),...(n.odg||[])],fun:n.funkcije??vs.flatMap(v=>v.funkcije)}}
+
+function start(d){
+  D=d;d.cvorovi.forEach(n=>N[n.id]=n);
+  lint();renderBugTypes();
+  $('src').innerHTML=d.izvori.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+  $('detail').innerHTML=EMPTY;
+  prob=d.problemi.find(p=>p.id===location.hash.slice(1))||d.problemi[0];
+  update();
+  const ro=new ResizeObserver(draw);ro.observe(wrap);
+}
+
+function renderList(){
+  const q=$('q').value.trim().toLowerCase();
+  const ps=D.problemi.filter(p=>(flt==='sve'||p.tip===flt)&&(!q||(p.n+' '+p.o).toLowerCase().includes(q)));
+  $('plist').innerHTML=ps.length?ps.map(p=>`<li><button data-p="${esc(p.id)}" class="${p.tip==='ideja'?'idea':''}" aria-pressed="${prob&&prob.id===p.id}">${esc(p.n)}<small>${p.tip==='ideja'?'ideja · ':''}${esc(p.o)}</small></button></li>`).join(''):'<li class="law">Nema takve stavke u nacrtu. Probaj drugu reč.</li>';
+  for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.f===flt);
+}
+
+function update(){
+  renderList();
+  if(prob&&location.hash.slice(1)!==prob.id)history.replaceState(null,'','#'+prob.id);
+  renderRoute();renderDetail();draw();
+}
+
+function renderRoute(){
+  const p=prob;if(!p)return;const idea=p.tip==='ideja';
+  const bt=Object.fromEntries(D.tipoviBagova.map(b=>[b.id,b.n]));
+  $('route').innerHTML=`<span class="kind ${idea?'idea':''}">${idea?'Ideja':'Problem'}</span><h2>${esc(p.n)}</h2>
+  <div class="law">${idea?'Šta mora da se promeni':'Pravni osnov'}: ${esc(idea?p.akt:p.osnov)}</div>
+  <ol class="steps" style="--rc:var(${idea?'--green':'--red'})">${p.koraci.map(([r,id,t])=>`<li><div><span class="role">${esc(D.uloge[r])}</span><button data-n="${esc(id)}">${esc(N[id].n)}</button></div><div>${esc(t)}</div></li>`).join('')}</ol>
+  <div class="bugs"><h3>${idea?'Šta može da je zaustavi':'Gde se zaglavi (hipoteze za proveru)'}</h3>${p.bagovi.map(([k,t])=>`<div class="bug"><b>${esc(bt[k]||k)}</b>${esc(t)}</div>`).join('')}</div>`;
+}
+
+function chainOf(id){
+  const prev={[id]:null},q=[id];
+  while(q.length){const c=q.shift();if(c==='gr_biraci')break;
+    for(const [a,b,t] of D.veze){if(b===c&&CHAIN.has(t)&&!(a in prev)){prev[a]=[c,t];q.push(a)}}}
+  if(!('gr_biraci' in prev)||id==='gr_biraci')return null;
+  const out=[];let c='gr_biraci';
+  while(prev[c]){const [nx,t]=prev[c];out.push([c,t]);c=nx}
+  out.push([id,null]);return out;
+}
+
+function duty(o){
+  if(o.ovl)return `<li>${esc(o.t)} <span class="chip">ovlašćenje</span></li>`;
+  const r=o.rok===null?'<span class="chip no">bez roka</span>':o.rok==='?'?'<span class="chip q">rok neproveren</span>':`<span class="chip">${esc(o.rok)}</span>`;
+  const s=o.sank?`<div class="law">Ako ne ispuni: ${esc(o.sank)}</div>`:'<div class="law bad">Nema propisane posledice</div>';
+  return `<li>${esc(o.t)} ${r}${s}${o.izv?`<div class="law">${esc(o.izv)}</div>`:''}</li>`;
+}
+
+function renderDetail(){
+  const el=$('detail');if(!sel){el.innerHTML=EMPTY;return}
+  const n=N[sel],T=D.tipoviVeza,F=full(n);
+  const inc=D.veze.filter(e=>e[1]===sel),out=D.veze.filter(e=>e[0]===sel);
+  const ch=chainOf(sel),inP=D.problemi.filter(p=>p.koraci.some(k=>k[1]===sel));
+  const fl=L.byNode[sel]||[];
+  el.innerHTML=`<h3>${esc(n.n)}</h3><div class="law">${esc(D.nivoi[n.l])} · ${esc(D.kolone[n.c])}${n.nez?' · nezavisan po dizajnu':''}</div>
+  <p>${esc(n.d)}</p>
+  <dl><dt>Pravni osnov</dt><dd>${esc(n.o)}</dd><dt>Kako nastaje</dt><dd>${esc(n.b)}</dd></dl>
+  ${n.v?'<div class="flag">Podatke o ovom organu treba proveriti.</div>':''}
+  ${fl.length?`<h4 style="color:var(--warn)">Nalazi provere</h4><ul class="rel">${fl.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+  ${F.odg.length?`<h4>Odgovornosti organa</h4><ul class="duty">${F.odg.map(duty).join('')}</ul>`:''}
+  ${F.fun.length?`<h4>Funkcije</h4>${F.fun.map(f=>`<div class="fn"><b>${esc(f.n)}</b><dl><dt>Izbor</dt><dd>${esc(f.izbor)}</dd><dt>Razrešenje</dt><dd>${esc(f.razr)}</dd>${f.mandat?`<dt>Mandat</dt><dd>${esc(f.mandat)}</dd>`:''}</dl>${f.odg.length?`<ul class="duty">${f.odg.map(duty).join('')}</ul>`:''}</div>`).join('')}`:''}
+  ${ch?`<h4>Lanac odgovornosti</h4><div class="chain">${ch.map(([id,t])=>`<span>${esc(N[id].s)}</span>${t?` <span class="law">→ ${esc(T[t][0])} →</span> `:''}`).join('')}</div>`:''}
+  ${inc.length?`<h4>Ko utiče na njega</h4><ul class="rel">${inc.map(([a,,t])=>`<li>${esc(N[a].n)} <span class="law">${esc(T[t][0])}</span></li>`).join('')}</ul>`:''}
+  ${out.length?`<h4>Na koga on utiče</h4><ul class="rel">${out.map(([,b,t])=>`<li><span class="law">${esc(T[t][0])}</span> ${esc(N[b].n)}</li>`).join('')}</ul>`:''}
+  ${inP.length?`<h4>Učestvuje u</h4><ul class="rel">${inP.map(p=>`<li><a href="#${esc(p.id)}">${esc(p.n)}</a></li>`).join('')}</ul>`:''}`;
+}
+
+function reach(from,to){
+  const T=new Set([...CHAIN,...CTRL,'poverava']),seen=new Set([from]);let fr=[from];
+  for(let d=0;d<4&&fr.length;d++){const nx=[];for(const c of fr)for(const [a,b,t] of D.veze)if(a===c&&T.has(t)&&!seen.has(b)){if(b===to)return true;seen.add(b);nx.push(b)}fr=nx}
+  return false;
+}
+
+function lint(){
+  const byNode={},flag=new Set(),add=(id,t,f)=>{(byNode[id]??=[]).push(t);if(f)flag.add(id)};
+  const ctl=new Set([...CTRL,'rukovodi']),direct=new Set(D.veze.filter(e=>e[0]==='gr_biraci'&&e[2]==='bira').map(e=>e[1]));
+  const civ=n=>n.l===3;
+  const noSup=D.cvorovi.filter(n=>!civ(n)&&!n.nez&&!direct.has(n.id)&&!D.veze.some(e=>e[1]===n.id&&ctl.has(e[2])));
+  noSup.forEach(n=>add(n.id,'U modelu nema organa koji ga nadzire ili kontroliše',1));
+  const nez=D.cvorovi.filter(n=>n.nez);
+  const grp=(test)=>{const m=new Map();for(const n of D.cvorovi){if(civ(n)&&n.id!=='gr_sz')continue;const F=full(n);
+    const each=(o,who)=>{if(!o.ovl&&test(o)){if(!m.has(o.t))m.set(o.t,[]);m.get(o.t).push([n.id,who])}};
+    F.odg.forEach(o=>each(o,''));F.fun.forEach(f=>f.odg.forEach(o=>each(o,f.n)))}
+    return [...m.entries()].sort((a,b)=>b[1].length-a[1].length)};
+  const noRok=grp(o=>o.rok===null),noSank=grp(o=>!o.sank);
+  let q=0;D.cvorovi.forEach(n=>{const F=full(n);[...F.odg,...F.fun.flatMap(f=>f.odg)].forEach(o=>{if(o.rok==='?')q++})});
+  noSank.forEach(([t,l])=>l.forEach(([id])=>add(id,'Obaveza bez posledice: '+t)));
+  const noRazr=[];D.cvorovi.forEach(n=>{if(civ(n))return;full(n).fun.forEach(f=>{if(/ne može|^\?$|^-$/i.test(f.razr||'?')){noRazr.push([n.id,f.n,f.razr]);add(n.id,'Funkcija bez jasnog razrešenja: '+f.n,1)}})});
+  const probs=D.problemi.filter(p=>p.tip==='problem'),ideas=D.problemi.filter(p=>p.tip==='ideja');
+  const multi=probs.filter(p=>p.koraci.filter(k=>k[0]==='P').length>1);
+  const orphan=[];probs.forEach(p=>{const ctr=p.koraci.filter(k=>'NOKZS'.includes(k[0])).map(k=>k[1]);
+    p.koraci.filter(k=>'PI'.includes(k[0])&&!civ(N[k[1]])&&!N[k[1]].nez).forEach(k=>{if(!ctr.some(c=>c!==k[1]&&reach(c,k[1]))){orphan.push([p,k[1]]);add(k[1],'Niko iz putanje „'+p.n+'“ ga formalno ne kontroliše',1)}})});
+  const noAdopt=ideas.filter(p=>!p.koraci.some(k=>k[0]==='U'));
+  const freq={};D.problemi.forEach(p=>new Set(p.koraci.map(k=>k[1])).forEach(id=>freq[id]=(freq[id]||0)+1));
+  const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  L={byNode,flag};
+  const nm=id=>`<button class="lnk" data-n="${esc(id)}">${esc(N[id].s)}</button>`;
+  const many=l=>{const u=[...new Set(l.map(x=>x[0]))];return u.slice(0,5).map(nm).join(', ')+(u.length>5?` i još ${u.length-5}`:'')};
+  const pl=p=>`<a href="#${esc(p.id)}">${esc(p.n)}</a>`;
+  const C=[
+   ['Arhitektura','Organ bez nadzora',noSup.length,'Organ na koji ne vodi nijedna veza nadzora, kontrole ili rukovođenja. To je ili stvarna rupa, ili veza koja nedostaje u podacima.',noSup.map(n=>`<li>${nm(n.id)}</li>`)],
+   ['Arhitektura','Izvršilac koga niko iz putanje ne kontroliše',orphan.length,'Organ prima prijavu ili izvršava posao, a nijedan nadzorni ili politički organ iz iste putanje nema formalnu vezu do njega. Tu se prijave gube.',orphan.map(([p,id])=>`<li>${nm(id)} u ${pl(p)}</li>`)],
+   ['Arhitektura','Više ulaznih tačaka za isti problem',multi.length,'Problem ima više organa koji primaju prijavu. To je preklapanje: organi mogu da se upućuju jedni na druge.',multi.map(p=>`<li>${pl(p)}: ${p.koraci.filter(k=>k[0]==='P').map(k=>nm(k[1])).join(', ')}</li>`)],
+   ['Arhitektura','Ideja bez organa koji je usvaja',noAdopt.length,'Ideja nema gde da uđe: nijedan organ nije nadležan da je prihvati. To je praznina, i prostor za NVO.',noAdopt.map(p=>`<li>${pl(p)}</li>`)],
+   ['Odgovornost','Obaveza bez posledice',noSank.length,'Propis kaže šta organ ili funkcioner mora, ali ne i šta biva ako to ne uradi. Grupisano po obavezi, uz broj organa.',noSank.map(([t,l])=>`<li>${esc(t)} <span class="law">(${l.length})</span><br>${many(l)}</li>`)],
+   ['Odgovornost','Funkcija bez jasnog razrešenja',noRazr.length,'Nosilac funkcije ne može da bude smenjen između izbora, ili način razrešenja nije poznat.',noRazr.map(([id,f,r])=>`<li>${esc(f)}, ${nm(id)}<br><span class="law">${esc(r||'nepoznato')}</span></li>`)],
+   ['Proces','Obaveza bez roka',noRok.length,'Bez roka obaveza ne može da se prekrši, pa ni da se utuži.',noRok.map(([t,l])=>`<li>${esc(t)} <span class="law">(${l.length})</span><br>${many(l)}</li>`)],
+   ['Signal','Čvorovi kroz koje prolazi najviše putanja',top.length,'Ako ovi organi ne rade, pada najviše problema i ideja odjednom. Prvi kandidati za merenje učinka.',top.map(([id,c])=>`<li>${nm(id)} <span class="law">${c} stavki</span></li>`)],
+   ['Podaci','Nezavisni po dizajnu',nez.length,'Ovi organi namerno nemaju nadređenog. Kontrola je izbor rukovodioca i javnost njihovih izveštaja.',nez.map(n=>`<li>${nm(n.id)}</li>`)],
+   ['Podaci','Neprovereni rokovi',q,'Obaveze za koje rok verovatno postoji, ali još nije proveren u propisu.',[`<li>${D.cvorovi.filter(n=>n.v).length} organa ima nepotvrđene podatke o nadležnosti</li>`]]];
+  $('lint').innerHTML=C.map(([g,h,c,p,li])=>`<div class="lc"><div class="tag">${esc(g)}</div><header><h3>${esc(h)}</h3><span class="n">${c}</span></header><p>${esc(p)}</p>${li.length?`<ul>${li.join('')}</ul>`:'<p>Nema nalaza.</p>'}</div>`).join('');
+}
+
+function renderBugTypes(){
+  $('bugtypes').innerHTML=`<table class="stack"><thead><tr><th>Vrsta</th><th>Kako izgleda</th><th>Lek</th><th>Ko može da popravi</th></tr></thead><tbody>${D.tipoviBagova.map(b=>`<tr><td>${esc(b.n)}</td><td>${esc(b.d)}</td><td>${esc(b.lek)}</td><td>${esc(b.ko)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function layout(W){
+  const G=118,HDR=34,NH=26,NG=6,PY=12;
+  const cells={};D.cvorovi.forEach(n=>{(cells[n.l+'_'+n.c]??=[]).push(n)});
+  const sc=COLS.map((_,c)=>Math.max(...D.nivoi.map((_,l)=>(cells[l+'_'+c]||[]).length>6?2:1)));
+  const wt=sc.map(s=>s===2?1.75:1),sum=wt.reduce((a,b)=>a+b,0),unit=(W-G-8)/sum;
+  const cx=[];let x=G;wt.forEach(w=>{cx.push([x,w*unit]);x+=w*unit});
+  const rows=[];let y=HDR;
+  D.nivoi.forEach((_,l)=>{
+    const h=Math.max(70,...COLS.map((_,c)=>Math.ceil((cells[l+'_'+c]||[]).length/sc[c])*(NH+NG)-NG+2*PY));
+    rows.push([y,h]);
+    COLS.forEach((_,c)=>{const list=cells[l+'_'+c]||[],per=Math.ceil(list.length/sc[c]),[x0,cw]=cx[c],nw=(cw-16-(sc[c]-1)*6)/sc[c];
+      list.forEach((n,i)=>{const s=Math.floor(i/per),r=i%per;pos[n.id]={x:x0+8+s*(nw+6),y:y+PY+r*(NH+NG),w:nw,h:NH}})});
+    y+=h;
+  });
+  return {HDR,cx,rows,H:y+2};
+}
+
+function curve(a,b){
+  const A=pos[a],B=pos[b];if(!A||!B)return '';
+  const ax=A.x+A.w/2,ay=A.y+A.h/2,bx=B.x+B.w/2,by=B.y+B.h/2,dx=bx-ax,dy=by-ay;
+  if(Math.abs(dy)>Math.abs(dx)*0.35){const s=Math.sign(dy)||1,y1=ay+s*A.h/2,y2=by-s*B.h/2,m=(y2-y1)/2;
+    return `M${ax},${y1} C${ax},${y1+m} ${bx},${y2-m} ${bx},${y2}`}
+  const s=Math.sign(dx)||1,x1=ax+s*A.w/2,x2=bx-s*B.w/2,m=(x2-x1)/2;
+  return `M${x1},${ay} C${x1+m},${ay} ${x2-m},${by} ${x2},${by}`;
+}
+
+function draw(){
+  if(!D)return;
+  const W=Math.max(wrap.clientWidth,1180),Lo=layout(W),rc=prob?.tip==='ideja'?'var(--green)':'var(--red)',showF=$('lintc').checked;
+  svg.setAttribute('width',W);svg.setAttribute('height',Lo.H);svg.setAttribute('viewBox',`0 0 ${W} ${Lo.H}`);
+  const onRoute=new Map();(prob?.koraci||[]).forEach(([,id],i)=>{if(!onRoute.has(id))onRoute.set(id,[]);onRoute.get(id).push(i+1)});
+  const near=new Set();if(sel)D.veze.forEach(([a,b])=>{if(a===sel)near.add(b);if(b===sel)near.add(a)});
+  let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${rc}"/></marker></defs>`;
+  Lo.rows.forEach(([y,h],l)=>{g+=`<rect x="0" y="${y}" width="${W}" height="${h}" fill="var(--z${l%2})"/><line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="14" y="${y+24}" font-size="13" font-weight="600" fill="var(--blue)">${esc(D.nivoi[l].replace(' i zajednica',''))}</text>`});
+  Lo.cx.forEach(([x,w],c)=>{g+=`<text x="${x+w/2}" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mute)">${esc(COLS[c])}</text>`;if(c)g+=`<line x1="${x}" x2="${x}" y1="${Lo.HDR}" y2="${Lo.H}" stroke="var(--line)" stroke-dasharray="2 4"/>`});
+  const all=$('all').checked,edges=all?D.veze:(sel?D.veze.filter(([a,b])=>a===sel||b===sel):[]);
+  edges.forEach(([a,b,t])=>{const dash=HIER.has(t)?'':CTRL.has(t)?' stroke-dasharray="6 4"':' stroke-dasharray="2 3"';const op=all&&!(sel&&(a===sel||b===sel))?.28:.9;
+    g+=`<path d="${curve(a,b)}" fill="none" stroke="var(--blue)" stroke-width="1.4" opacity="${op}"${dash} marker-end="url(#ah)"/>`});
+  const ks=prob?.koraci||[];
+  for(let i=0;i<ks.length-1;i++){if(ks[i][1]!==ks[i+1][1])g+=`<path d="${curve(ks[i][1],ks[i+1][1])}" fill="none" stroke="${rc}" stroke-width="3.5" stroke-linecap="round" opacity=".85" marker-end="url(#ar)"/>`}
+  D.cvorovi.forEach(n=>{const p=pos[n.id],r=onRoute.get(n.id),isS=n.id===sel;
+    const dim=prob&&!r&&!isS&&!near.has(n.id)?.42:1;
+    const mx=Math.max(4,Math.floor((p.w-(r?24:14))/6.7)),lab=n.s.length>mx?n.s.slice(0,mx-1)+'…':n.s;
+    g+=`<g class="nd" data-n="${esc(n.id)}" opacity="${dim}"><title>${esc(n.n)}</title><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="5" fill="var(--card)" stroke="${isS?'var(--blue)':r?rc:'var(--line)'}" stroke-width="${isS||r?2:1}"${n.v?' stroke-dasharray="4 3"':''}/><text x="${p.x+(r?20:8)}" y="${p.y+17}" font-size="12" fill="var(--ink)" font-weight="${r?600:400}">${esc(lab)}</text>`;
+    if(showF&&L.flag.has(n.id))g+=`<circle cx="${p.x+p.w-6}" cy="${p.y+6}" r="4" fill="var(--warn)"/>`;
+    if(r){const t=r.join(','),bw=Math.max(18,8+t.length*7);g+=`<rect x="${p.x-bw/2+4}" y="${p.y+4}" width="${bw}" height="18" rx="9" fill="${rc}"/><text x="${p.x+4}" y="${p.y+17}" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">${esc(t)}</text>`}
+    g+='</g>'});
+  svg.innerHTML=g;
+}
+
+function focusNode(id){sel=id;renderDetail();draw();wrap.scrollIntoView({behavior:'smooth',block:'nearest'})}
+svg.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g){sel=sel===g.dataset.n?null:g.dataset.n;renderDetail();draw()}});
+for(const id of ['route','lint'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b)focusNode(b.dataset.n)});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b){prob=D.problemi.find(p=>p.id===b.dataset.p);update()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b){flt=b.dataset.f;renderList()}});
+$('q').addEventListener('input',renderList);
+$('all').addEventListener('change',draw);$('lintc').addEventListener('change',draw);
+addEventListener('hashchange',()=>{const p=D&&D.problemi.find(x=>x.id===location.hash.slice(1));if(p&&p!==prob){prob=p;update();scrollTo({top:0,behavior:'smooth'})}});
+
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(err=>{$('route').innerHTML='<p>Podaci (data.json) nisu učitani: '+esc(err.message)+'</p>'});
+}
+</script>
+</body>
+</html>

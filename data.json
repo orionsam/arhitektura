@@ -1,0 +1,3456 @@
+{
+ "meta": {
+  "naziv": "Mapa nadležnosti: Novi Beograd",
+  "verzija": "0.2 (nacrt)",
+  "datum": "2026-12-06",
+  "napomena": "Nacrt sastavljen iz opšteg poznavanja propisa i javnih izvora. Čvorovi sa oznakom v=1 treba proveriti u Statutu Grada Beograda, Statutu GO Novi Beograd i odlukama o organizaciji uprave. Rok \"?\" znači da rok postoji ili verovatno postoji, ali nije proveren; rok null znači da ga propis (koliko znamo) ne određuje."
+ },
+ "nivoi": [
+  "Republika",
+  "Grad Beograd",
+  "GO Novi Beograd",
+  "Građani i zajednica"
+ ],
+ "kolone": [
+  "Predstavnička vlast",
+  "Izvršna vlast",
+  "Uprava i inspekcije",
+  "Javna preduzeća",
+  "Kontrola i nezavisna tela",
+  "Pravosuđe i policija"
+ ],
+ "tipoviVeza": {
+  "bira": [
+   "bira",
+   "bira ga"
+  ],
+  "imenuje": [
+   "imenuje",
+   "imenuje ga"
+  ],
+  "rukovodi": [
+   "rukovodi",
+   "rukovodi njime"
+  ],
+  "nadzire": [
+   "nadzire",
+   "nadzire ga"
+  ],
+  "osniva": [
+   "osnivač je",
+   "osnivač"
+  ],
+  "finansira": [
+   "finansira",
+   "finansira ga"
+  ],
+  "poverava": [
+   "poverava poslove",
+   "poverava mu poslove"
+  ],
+  "predlaze": [
+   "predlaže članove",
+   "predlaže članove"
+  ],
+  "koordinira": [
+   "koordinira",
+   "koordinira ga"
+  ],
+  "zalba": [
+   "odlučuje po žalbi na",
+   "žalba ide na"
+  ],
+  "kontrolise": [
+   "kontroliše",
+   "kontroliše ga"
+  ],
+  "sudi": [
+   "sudska kontrola nad",
+   "sudska kontrola"
+  ],
+  "prijava": [
+   "podnosi prijave",
+   "prima prijave od"
+  ]
+ },
+ "cvorovi": [
+  {
+   "id": "r_skupstina",
+   "n": "Narodna skupština",
+   "s": "Narodna skupština",
+   "l": 0,
+   "c": 0,
+   "d": "Donosi zakone i budžet Republike, bira Vladu i nezavisna tela, kontroliše Vladu.",
+   "o": "Ustav, čl. 98–110",
+   "b": "250 narodnih poslanika, biraju građani na neposrednim izborima",
+   "k": [
+    "skupstina"
+   ],
+   "odg": [
+    {
+     "t": "Usvaja zakon o budžetu Republike",
+     "rok": "do 15. decembra",
+     "sank": null,
+     "izv": "Zakon o budžetskom sistemu"
+    },
+    {
+     "t": "Razmatra godišnje izveštaje nezavisnih tela",
+     "rok": null,
+     "sank": null,
+     "izv": "Poslovnik Narodne skupštine"
+    }
+   ]
+  },
+  {
+   "id": "r_odbori",
+   "n": "Skupštinski odbori",
+   "s": "Skupštinski odbori",
+   "l": 0,
+   "c": 0,
+   "d": "Razmatraju predloge zakona i prate rad ministarstava po oblastima. Za ovu mapu najvažniji: odbor za državnu upravu i lokalnu samoupravu, za prostorno planiranje i saobraćaj, za zaštitu životne sredine, za finansije.",
+   "o": "Poslovnik Narodne skupštine",
+   "b": "Formira ih Skupština iz reda poslanika",
+   "v": 1,
+   "odg": [
+    {
+     "t": "Razmatra izveštaje ministarstava o radu",
+     "rok": "tromesečno",
+     "sank": null,
+     "izv": "Poslovnik Narodne skupštine"
+    },
+    {
+     "t": "Organizuje kontrolna i javna slušanja",
+     "rok": null,
+     "sank": null,
+     "izv": "Poslovnik Narodne skupštine",
+     "ovl": true
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Predsednik odbora",
+     "izbor": "Bira ga Skupština",
+     "razr": "Skupština",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Saziva sednice odbora",
+       "rok": null,
+       "sank": null
+      }
+     ]
+    },
+    {
+     "n": "Član odbora",
+     "izbor": "Bira ga Skupština na predlog poslaničkih grupa",
+     "razr": "Skupština",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Prati rad ministarstva u oblasti odbora",
+       "rok": null,
+       "sank": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_predsednik",
+   "n": "Predsednik Republike",
+   "s": "Predsednik Republike",
+   "l": 0,
+   "c": 1,
+   "d": "Predlaže mandatara, proglašava zakone, može vratiti zakon Skupštini.",
+   "o": "Ustav, čl. 111–121",
+   "b": "Neposredni izbori",
+   "odg": [],
+   "funkcije": [
+    {
+     "n": "Predsednik Republike",
+     "izbor": "Neposredni izbori",
+     "razr": "Narodna skupština, zbog povrede Ustava utvrđene odlukom Ustavnog suda",
+     "mandat": "5 godina, najviše dva mandata",
+     "odg": [
+      {
+       "t": "Proglašava zakone ukazom ili ih vraća Skupštini na ponovno odlučivanje",
+       "rok": "15 dana",
+       "sank": null,
+       "izv": "Ustav, čl. 113"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_vlada",
+   "n": "Vlada Republike Srbije",
+   "s": "Vlada",
+   "l": 0,
+   "c": 1,
+   "d": "Vodi politiku, rukovodi ministarstvima, nadzire zakonitost rada lokalne samouprave, osnivač republičkih javnih preduzeća.",
+   "o": "Ustav, čl. 122–130; Zakon o Vladi",
+   "b": "Bira je Narodna skupština",
+   "k": [
+    "izvrsni"
+   ],
+   "odg": [
+    {
+     "t": "Obezbeđuje izvršenje rešenja Poverenika kada ih organ ne izvrši",
+     "rok": null,
+     "sank": null,
+     "izv": "Zakon o slobodnom pristupu informacijama od javnog značaja"
+    },
+    {
+     "t": "Može da raspusti skupštinu grada ili opštine iz zakonskih razloga",
+     "rok": null,
+     "sank": null,
+     "izv": "Zakon o lokalnoj samoupravi",
+     "ovl": true
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Predsednik Vlade",
+     "izbor": "Bira ga Narodna skupština na predlog Predsednika Republike",
+     "razr": "Narodna skupština (nepoverenje)",
+     "mandat": "Do 4 godine",
+     "odg": [
+      {
+       "t": "Vodi i usmerava Vladu",
+       "rok": null,
+       "sank": "Nepoverenje"
+      },
+      {
+       "t": "Prijavljuje imovinu i prihode Agenciji za sprečavanje korupcije",
+       "rok": "30 dana od izbora ili imenovanja",
+       "sank": "Prekršajna odgovornost; javno objavljivanje mere",
+       "izv": "Zakon o sprečavanju korupcije"
+      }
+     ]
+    },
+    {
+     "n": "Ministar",
+     "izbor": "Bira ga Narodna skupština",
+     "razr": "Narodna skupština",
+     "mandat": "Mandat Vlade",
+     "odg": [
+      {
+       "t": "Odgovara za svoj resor",
+       "rok": null,
+       "sank": "Razrešenje"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_mduls",
+   "n": "Ministarstvo državne uprave i lokalne samouprave",
+   "s": "Min. drž. uprave",
+   "l": 0,
+   "c": 2,
+   "d": "Nadzor nad zakonitošću rada lokalne samouprave; upravna inspekcija (rokovi, postupak, ćutanje uprave).",
+   "o": "Zakon o ministarstvima; Zakon o lokalnoj samoupravi; Zakon o državnoj upravi",
+   "b": "Ministra bira Skupština u sastavu Vlade",
+   "v": 1,
+   "k": [
+    "ministarstvo",
+    "inspekcija"
+   ]
+  },
+  {
+   "id": "r_mgsi",
+   "n": "Ministarstvo građevinarstva, saobraćaja i infrastrukture",
+   "s": "Min. građevinarstva",
+   "l": 0,
+   "c": 2,
+   "d": "Republička građevinska inspekcija; drugostepeni organ po rešenjima lokalne građevinske inspekcije; državni putevi.",
+   "o": "Zakon o planiranju i izgradnji; Zakon o putevima",
+   "b": "U sastavu Vlade",
+   "v": 1,
+   "k": [
+    "ministarstvo",
+    "inspekcija"
+   ]
+  },
+  {
+   "id": "r_mzzs",
+   "n": "Ministarstvo zaštite životne sredine",
+   "s": "Min. živ. sredine",
+   "l": 0,
+   "c": 2,
+   "d": "Republička inspekcija za zaštitu životne sredine; nadzor nad poverenim poslovima lokalne samouprave.",
+   "o": "Zakon o zaštiti životne sredine; Zakon o upravljanju otpadom",
+   "b": "U sastavu Vlade",
+   "k": [
+    "ministarstvo",
+    "inspekcija"
+   ]
+  },
+  {
+   "id": "r_mzdr",
+   "n": "Ministarstvo zdravlja (sanitarna inspekcija)",
+   "s": "Min. zdravlja",
+   "l": 0,
+   "c": 2,
+   "d": "Sanitarna inspekcija: ispravnost vode za piće, higijena objekata.",
+   "o": "Zakon o sanitarnom nadzoru",
+   "b": "U sastavu Vlade",
+   "k": [
+    "ministarstvo",
+    "inspekcija"
+   ]
+  },
+  {
+   "id": "r_mpolj",
+   "n": "Ministarstvo poljoprivrede (veterinarska inspekcija)",
+   "s": "Min. poljoprivrede",
+   "l": 0,
+   "c": 2,
+   "d": "Veterinarska inspekcija: dobrobit životinja, nadzor nad prihvatilištima.",
+   "o": "Zakon o dobrobiti životinja; Zakon o veterinarstvu",
+   "b": "U sastavu Vlade",
+   "v": 1,
+   "k": [
+    "ministarstvo",
+    "inspekcija"
+   ]
+  },
+  {
+   "id": "r_mfin",
+   "n": "Ministarstvo finansija",
+   "s": "Min. finansija",
+   "l": 0,
+   "c": 2,
+   "d": "Budžetski sistem, transferi lokalnoj samoupravi, budžetska inspekcija.",
+   "o": "Zakon o budžetskom sistemu; Zakon o finansiranju lokalne samouprave",
+   "b": "U sastavu Vlade",
+   "k": [
+    "ministarstvo",
+    "inspekcija"
+   ]
+  },
+  {
+   "id": "r_kkin",
+   "n": "Koordinaciona komisija za inspekcijski nadzor",
+   "s": "Koord. komisija insp.",
+   "l": 0,
+   "c": 2,
+   "d": "Usklađuje rad inspekcija i rešava preklapanja nadležnosti između inspekcija.",
+   "o": "Zakon o inspekcijskom nadzoru",
+   "b": "Obrazuje je Vlada",
+   "odg": [
+    {
+     "t": "Usklađuje rad inspekcija i otklanja preklapanja",
+     "rok": null,
+     "sank": null,
+     "izv": "Zakon o inspekcijskom nadzoru"
+    }
+   ],
+   "funkcije": []
+  },
+  {
+   "id": "r_putevi",
+   "n": "JP Putevi Srbije",
+   "s": "JP Putevi Srbije",
+   "l": 0,
+   "c": 3,
+   "d": "Upravljač državnih puteva, uključujući deonice autoputa kroz Novi Beograd.",
+   "o": "Zakon o putevima",
+   "b": "Osnivač Vlada; direktora imenuje Vlada",
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "r_eds",
+   "n": "Elektrodistribucija Srbije",
+   "s": "Elektrodistribucija",
+   "l": 0,
+   "c": 3,
+   "d": "Distributivna mreža električne energije, nestanci struje.",
+   "o": "Zakon o energetici",
+   "b": "Kći-društvo EPS-a čiji je osnivač Republika",
+   "k": [
+    "drustvo"
+   ]
+  },
+  {
+   "id": "r_zastitnik",
+   "n": "Zaštitnik građana",
+   "s": "Zaštitnik građana",
+   "l": 0,
+   "c": 4,
+   "d": "Kontroliše rad organa državne uprave kada krše prava građana; preporuke nisu obavezujuće, ali su javne.",
+   "o": "Ustav, čl. 138; Zakon o Zaštitniku građana",
+   "b": "Bira ga Narodna skupština",
+   "k": [
+    "nezavisno"
+   ],
+   "nez": 1,
+   "odg": [
+    {
+     "t": "Organ kome je upućena preporuka obaveštava Zaštitnika o postupanju; obavezujuće sankcije nema",
+     "rok": "60 dana",
+     "sank": null,
+     "izv": "Zakon o Zaštitniku građana"
+    }
+   ]
+  },
+  {
+   "id": "r_poverenik",
+   "n": "Poverenik za informacije od javnog značaja i zaštitu podataka o ličnosti",
+   "s": "Poverenik za inform.",
+   "l": 0,
+   "c": 4,
+   "d": "Odlučuje po žalbama kada organ uskrati informaciju od javnog značaja.",
+   "o": "Zakon o slobodnom pristupu informacijama od javnog značaja",
+   "b": "Bira ga Narodna skupština",
+   "k": [
+    "nezavisno"
+   ],
+   "nez": 1,
+   "odg": [
+    {
+     "t": "Rešava žalbe zbog uskraćenih informacija; rešenja su obavezujuća",
+     "rok": "30 dana",
+     "sank": "Izvršenje obezbeđuje Vlada",
+     "izv": "Zakon o slobodnom pristupu informacijama od javnog značaja"
+    }
+   ]
+  },
+  {
+   "id": "r_ravnopravnost",
+   "n": "Poverenik za zaštitu ravnopravnosti",
+   "s": "Poverenik ravnopravn.",
+   "l": 0,
+   "c": 4,
+   "d": "Pritužbe zbog diskriminacije, uključujući nepristupačnost za osobe sa invaliditetom.",
+   "o": "Zakon o zabrani diskriminacije",
+   "b": "Bira ga Narodna skupština",
+   "k": [
+    "nezavisno"
+   ],
+   "nez": 1
+  },
+  {
+   "id": "r_dri",
+   "n": "Državna revizorska institucija",
+   "s": "DRI (revizija)",
+   "l": 0,
+   "c": 4,
+   "d": "Revizija trošenja javnih sredstava, uključujući budžete gradova i gradskih opština.",
+   "o": "Zakon o Državnoj revizorskoj instituciji",
+   "b": "Članove Saveta bira Narodna skupština",
+   "k": [
+    "nezavisno"
+   ],
+   "nez": 1,
+   "odg": [
+    {
+     "t": "Revidirani subjekt podnosi odzivni izveštaj o otklanjanju nepravilnosti",
+     "rok": "30 do 90 dana (određuje DRI)",
+     "sank": "Prekršajna prijava protiv odgovornog lica",
+     "izv": "Zakon o Državnoj revizorskoj instituciji"
+    }
+   ]
+  },
+  {
+   "id": "r_acas",
+   "n": "Agencija za sprečavanje korupcije",
+   "s": "Agencija za spr. kor.",
+   "l": 0,
+   "c": 4,
+   "d": "Imovina i sukob interesa javnih funkcionera, finansiranje stranaka.",
+   "o": "Zakon o sprečavanju korupcije",
+   "b": "Odbor Agencije bira Narodna skupština",
+   "k": [
+    "nezavisno"
+   ],
+   "nez": 1
+  },
+  {
+   "id": "r_rkzp",
+   "n": "Republička komisija za zaštitu prava u postupcima javnih nabavki",
+   "s": "RK javne nabavke",
+   "l": 0,
+   "c": 4,
+   "d": "Odlučuje o zahtevima za zaštitu prava u javnim nabavkama.",
+   "o": "Zakon o javnim nabavkama",
+   "b": "Bira je Narodna skupština",
+   "k": [
+    "nezavisno"
+   ],
+   "nez": 1
+  },
+  {
+   "id": "r_ustavni",
+   "n": "Ustavni sud",
+   "s": "Ustavni sud",
+   "l": 0,
+   "c": 5,
+   "d": "Ocenjuje ustavnost i zakonitost propisa, uključujući statute i odluke grada.",
+   "o": "Ustav, čl. 166–175",
+   "b": "15 sudija: bira Skupština, imenuje Predsednik i opšta sednica Vrhovnog suda (po 5)",
+   "nez": 1,
+   "odg": [
+    {
+     "t": "Odlučuje o ustavnosti i zakonitosti propisa",
+     "rok": null,
+     "sank": null,
+     "izv": "Ustav"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Sudija Ustavnog suda",
+     "izbor": "Po pet bira Skupština, imenuje Predsednik Republike i opšta sednica Vrhovnog suda",
+     "razr": "Organ koji ga je izabrao ili imenovao, u ustavom određenim slučajevima",
+     "mandat": "9 godina",
+     "odg": [
+      {
+       "t": "Sudi nezavisno",
+       "rok": null,
+       "sank": "Razrešenje iz ustavnih razloga"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_upravni",
+   "n": "Upravni sud",
+   "s": "Upravni sud",
+   "l": 0,
+   "c": 5,
+   "d": "Upravni spor protiv konačnih rešenja organa uprave i zbog ćutanja uprave.",
+   "o": "Zakon o upravnim sporovima",
+   "b": "Sudije bira Visoki savet sudstva",
+   "k": [
+    "sud"
+   ],
+   "nez": 1
+  },
+  {
+   "id": "r_tuzilastvo",
+   "n": "Javno tužilaštvo",
+   "s": "Javno tužilaštvo",
+   "l": 0,
+   "c": 5,
+   "d": "Krivično gonjenje: korupcija, zloupotreba službenog položaja, gradnja bez dozvole.",
+   "o": "Zakon o javnom tužilaštvu",
+   "b": "Visoki savet tužilaštva",
+   "nez": 1,
+   "odg": [
+    {
+     "t": "Odlučuje o krivičnoj prijavi",
+     "rok": "?",
+     "sank": "Pritužba neposredno višem javnom tužiocu",
+     "izv": "Zakonik o krivičnom postupku"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Javni tužilac",
+     "izbor": "Bira ga Visoki savet tužilaštva",
+     "razr": "Visoki savet tužilaštva",
+     "mandat": "?",
+     "odg": [
+      {
+       "t": "Goni učinioce krivičnih dela po službenoj dužnosti",
+       "rok": null,
+       "sank": "Disciplinska odgovornost"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "r_mup",
+   "n": "Ministarstvo unutrašnjih poslova (policija)",
+   "s": "MUP / policija",
+   "l": 0,
+   "c": 5,
+   "d": "Javni red i mir, bezbednost saobraćaja.",
+   "o": "Zakon o policiji; Zakon o javnom redu i miru",
+   "b": "U sastavu Vlade",
+   "k": [
+    "policija"
+   ]
+  },
+  {
+   "id": "g_skupstina",
+   "n": "Skupština Grada Beograda",
+   "s": "Skupština Grada",
+   "l": 1,
+   "c": 0,
+   "d": "Donosi Statut, budžet i odluke grada; bira gradonačelnika i Gradsko veće; osnivač je gradskih javnih preduzeća i imenuje njihove direktore; Statutom određuje poslove gradskih opština.",
+   "o": "Zakon o glavnom gradu; Statut Grada Beograda",
+   "b": "110 odbornika, biraju građani",
+   "k": [
+    "skupstina"
+   ],
+   "odg": [
+    {
+     "t": "Usvaja odluku o budžetu grada",
+     "rok": "do 20. decembra",
+     "sank": "Vlada može da raspusti skupštinu koja ne donese budžet",
+     "izv": "Zakon o budžetskom sistemu; Zakon o lokalnoj samoupravi"
+    },
+    {
+     "t": "Usvaja završni račun budžeta",
+     "rok": "do 1. juna",
+     "sank": null,
+     "izv": "Zakon o budžetskom sistemu"
+    },
+    {
+     "t": "Daje saglasnost na programe poslovanja JKP čiji je osnivač",
+     "rok": "?",
+     "sank": null,
+     "izv": "Zakon o javnim preduzećima"
+    }
+   ]
+  },
+  {
+   "id": "g_gradonacelnik",
+   "n": "Gradonačelnik Beograda",
+   "s": "Gradonačelnik",
+   "l": 1,
+   "c": 1,
+   "d": "Izvršni organ grada, predsedava Gradskim većem, predlaže njegove članove.",
+   "o": "Zakon o glavnom gradu; Statut Grada Beograda",
+   "b": "Bira ga Skupština Grada iz reda odbornika",
+   "odg": [],
+   "funkcije": [
+    {
+     "n": "Gradonačelnik",
+     "izbor": "Bira ga Skupština Grada iz reda odbornika, tajnim glasanjem",
+     "razr": "Skupština Grada, na predlog najmanje trećine odbornika",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Izvršava odluke Skupštine Grada; naredbodavac je za izvršenje budžeta",
+       "rok": null,
+       "sank": "Razrešenje"
+      },
+      {
+       "t": "Usmerava i usklađuje rad gradske uprave",
+       "rok": null,
+       "sank": "Razrešenje"
+      },
+      {
+       "t": "Prijavljuje imovinu i prihode Agenciji za sprečavanje korupcije",
+       "rok": "30 dana od izbora ili imenovanja",
+       "sank": "Prekršajna odgovornost; javno objavljivanje mere",
+       "izv": "Zakon o sprečavanju korupcije"
+      }
+     ]
+    },
+    {
+     "n": "Zamenik gradonačelnika",
+     "izbor": "Bira ga Skupština Grada na predlog gradonačelnika",
+     "razr": "Skupština Grada",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Zamenjuje gradonačelnika u odsustvu",
+       "rok": null,
+       "sank": "Razrešenje"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g_vece",
+   "n": "Gradsko veće",
+   "s": "Gradsko veće",
+   "l": 1,
+   "c": 1,
+   "d": "Predlaže budžet, nadzire rad gradske uprave, daje saglasnosti na programe i cene JKP.",
+   "o": "Statut Grada Beograda",
+   "b": "Bira ga Skupština Grada na predlog gradonačelnika",
+   "k": [
+    "izvrsni"
+   ],
+   "odg": [
+    {
+     "t": "Dostavlja predlog odluke o budžetu Skupštini Grada",
+     "rok": "do 15. novembra",
+     "sank": null,
+     "izv": "Zakon o budžetskom sistemu"
+    }
+   ]
+  },
+  {
+   "id": "g_saobracaj",
+   "n": "Sekretarijat za saobraćaj",
+   "s": "Sekr. saobraćaj",
+   "l": 1,
+   "c": 2,
+   "d": "Režim saobraćaja, signalizacija, program održavanja ulica, parkiranje.",
+   "o": "Odluka o gradskoj upravi",
+   "b": "Deo gradske uprave",
+   "v": 1,
+   "k": [
+    "uprava"
+   ]
+  },
+  {
+   "id": "g_prevoz",
+   "n": "Sekretarijat za javni prevoz",
+   "s": "Sekr. javni prevoz",
+   "l": 1,
+   "c": 2,
+   "d": "Planira mrežu linija i red vožnje, ugovara prevoznike.",
+   "o": "Odluka o gradskoj upravi",
+   "b": "Deo gradske uprave",
+   "v": 1,
+   "k": [
+    "uprava"
+   ]
+  },
+  {
+   "id": "g_komunalni",
+   "n": "Sekretarijat za komunalne i stambene poslove",
+   "s": "Sekr. komunalni",
+   "l": 1,
+   "c": 2,
+   "d": "Uređuje i prati komunalne delatnosti; nadzire JKP čistoće, vodovoda, zelenila, veterine.",
+   "o": "Zakon o komunalnim delatnostima; Odluka o gradskoj upravi",
+   "b": "Deo gradske uprave",
+   "v": 1,
+   "k": [
+    "uprava"
+   ]
+  },
+  {
+   "id": "g_energetika",
+   "n": "Sekretarijat za energetiku",
+   "s": "Sekr. energetika",
+   "l": 1,
+   "c": 2,
+   "d": "Finansira i naručuje radove na javnom osvetljenju, nadzire daljinsko grejanje.",
+   "o": "Odluka o gradskoj upravi",
+   "b": "Deo gradske uprave",
+   "k": [
+    "uprava"
+   ]
+  },
+  {
+   "id": "g_zzs",
+   "n": "Sekretarijat za zaštitu životne sredine",
+   "s": "Sekr. živ. sredina",
+   "l": 1,
+   "c": 2,
+   "d": "Lokalna inspekcija za zaštitu životne sredine, merenje buke, kvalitet vazduha.",
+   "o": "Zakon o zaštiti životne sredine; Zakon o zaštiti od buke",
+   "b": "Deo gradske uprave",
+   "v": 1,
+   "k": [
+    "uprava",
+    "inspekcija"
+   ]
+  },
+  {
+   "id": "g_urbanizam",
+   "n": "Sekretarijat za urbanizam i građevinske poslove",
+   "s": "Sekr. urbanizam",
+   "l": 1,
+   "c": 2,
+   "d": "Građevinske dozvole i ozakonjenje za objekte iz nadležnosti grada.",
+   "o": "Zakon o planiranju i izgradnji",
+   "b": "Deo gradske uprave",
+   "v": 1,
+   "k": [
+    "uprava"
+   ]
+  },
+  {
+   "id": "g_inspekcije",
+   "n": "Sekretarijat za inspekcijske poslove",
+   "s": "Sekr. inspekcije",
+   "l": 1,
+   "c": 2,
+   "d": "Gradske inspekcije. Od 2018. preuzeo je građevinske inspekcije gradskih opština. Za komunalnu inspekciju treba proveriti podelu Grad/GO.",
+   "o": "Zakon o inspekcijskom nadzoru; Odluka o gradskoj upravi",
+   "b": "Deo gradske uprave",
+   "v": 1,
+   "k": [
+    "uprava",
+    "inspekcija"
+   ]
+  },
+  {
+   "id": "g_milicija",
+   "n": "Komunalna milicija",
+   "s": "Komunalna milicija",
+   "l": 1,
+   "c": 2,
+   "d": "Terenski nadzor javnih površina: nepropisno odlaganje otpada, parkiranje na zelenilu, bašte, radno vreme.",
+   "o": "Zakon o komunalnoj miliciji (2019); Zakon o glavnom gradu",
+   "b": "Organizaciona jedinica gradske uprave",
+   "k": [
+    "milicija"
+   ]
+  },
+  {
+   "id": "g_putevi",
+   "n": "JP Putevi Beograda",
+   "s": "Putevi Beograda",
+   "l": 1,
+   "c": 3,
+   "d": "Upravljač gradskih ulica i puteva: nalozi za održavanje i sanaciju.",
+   "o": "Zakon o putevima; odluka Grada",
+   "b": "Osnivač Grad",
+   "v": 1,
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_beogradput",
+   "n": "JKP Beograd put",
+   "s": "Beograd put",
+   "l": 1,
+   "c": 3,
+   "d": "Izvodi održavanje i sanaciju kolovoza.",
+   "o": "Odluka o osnivanju",
+   "b": "Osnivač Grad",
+   "v": 1,
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_cistoca",
+   "n": "JKP Gradska čistoća",
+   "s": "Gradska čistoća",
+   "l": 1,
+   "c": 3,
+   "d": "Sakupljanje i odvoženje otpada, čišćenje javnih površina.",
+   "o": "Zakon o komunalnim delatnostima",
+   "b": "Osnivač Grad",
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_bvk",
+   "n": "JKP Beogradski vodovod i kanalizacija",
+   "s": "Vodovod i kan. (BVK)",
+   "l": 1,
+   "c": 3,
+   "d": "Snabdevanje vodom i odvođenje otpadnih voda do priključka objekta.",
+   "o": "Zakon o komunalnim delatnostima",
+   "b": "Osnivač Grad",
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_be",
+   "n": "JKP Beogradske elektrane",
+   "s": "Beogr. elektrane",
+   "l": 1,
+   "c": 3,
+   "d": "Daljinsko grejanje do toplotne podstanice.",
+   "o": "Zakon o komunalnim delatnostima; Zakon o energetici",
+   "b": "Osnivač Grad",
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_zelenilo",
+   "n": "JKP Zelenilo Beograd",
+   "s": "Zelenilo Beograd",
+   "l": 1,
+   "c": 3,
+   "d": "Održavanje javnih zelenih površina i drveća.",
+   "o": "Zakon o komunalnim delatnostima",
+   "b": "Osnivač Grad",
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_osvetljenje",
+   "n": "JKP Javno osvetljenje Beograd",
+   "s": "Javno osvetljenje",
+   "l": 1,
+   "c": 3,
+   "d": "Održavanje javnog osvetljenja; 24-časovni kontakt centar za prijavu kvarova.",
+   "o": "Zakon o komunalnim delatnostima",
+   "b": "Osnivač Grad",
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_parking",
+   "n": "JKP Parking servis",
+   "s": "Parking servis",
+   "l": 1,
+   "c": 3,
+   "d": "Naplata parkiranja, premeštanje nepropisno parkiranih vozila po nalogu ovlašćenog lica.",
+   "o": "Zakon o bezbednosti saobraćaja; odluka Grada",
+   "b": "Osnivač Grad",
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_veterina",
+   "n": "JKP Veterina Beograd",
+   "s": "Veterina Beograd",
+   "l": 1,
+   "c": 3,
+   "d": "Hvatanje i zbrinjavanje napuštenih životinja, prihvatilište.",
+   "o": "Zakon o dobrobiti životinja",
+   "b": "Osnivač Grad",
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_gsp",
+   "n": "JKP GSP Beograd",
+   "s": "GSP Beograd",
+   "l": 1,
+   "c": 3,
+   "d": "Prevoznik u javnom prevozu (pored privatnih prevoznika).",
+   "o": "Odluka o javnom prevozu",
+   "b": "Osnivač Grad",
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_stambeno",
+   "n": "JP Gradsko stambeno",
+   "s": "Gradsko stambeno",
+   "l": 1,
+   "c": 3,
+   "d": "Stambene usluge: profesionalno upravljanje i intervencije u zgradama (obim proveriti).",
+   "o": "Zakon o stanovanju i održavanju zgrada",
+   "b": "Osnivač Grad",
+   "v": 1,
+   "k": [
+    "jp"
+   ]
+  },
+  {
+   "id": "g_zastitnik",
+   "n": "Zaštitnik građana Grada Beograda",
+   "s": "Zaštitnik gr. Grada",
+   "l": 1,
+   "c": 4,
+   "d": "Lokalni ombudsman: kontroliše gradsku upravu i javne službe grada.",
+   "o": "Zakon o lokalnoj samoupravi; Statut Grada Beograda",
+   "b": "Bira ga Skupština Grada",
+   "v": 1,
+   "k": [
+    "nezavisno"
+   ],
+   "nez": 1
+  },
+  {
+   "id": "g_pu",
+   "n": "Policijska uprava za grad Beograd",
+   "s": "PU za grad Beograd",
+   "l": 1,
+   "c": 5,
+   "d": "Područna jedinica MUP-a za Beograd.",
+   "o": "Zakon o policiji",
+   "b": "Deo MUP-a",
+   "k": [
+    "policija"
+   ]
+  },
+  {
+   "id": "g_prekrsajni",
+   "n": "Prekršajni sud u Beogradu",
+   "s": "Prekršajni sud",
+   "l": 1,
+   "c": 5,
+   "d": "Vodi prekršajne postupke po zahtevima inspekcija i komunalne milicije.",
+   "o": "Zakon o prekršajima",
+   "b": "Sudije bira Visoki savet sudstva",
+   "k": [
+    "sud"
+   ],
+   "nez": 1
+  },
+  {
+   "id": "g_pravobranilastvo",
+   "n": "Gradsko pravobranilaštvo",
+   "s": "Pravobranilaštvo",
+   "l": 1,
+   "c": 5,
+   "d": "Zastupa grad u sporovima, uključujući odštetne zahteve građana (npr. šteta od rupe na putu).",
+   "o": "Zakon o pravobranilaštvu; Statut Grada",
+   "b": "Imenuje ga Skupština Grada",
+   "v": 1,
+   "odg": [
+    {
+     "t": "Zastupa grad u sudskim i upravnim postupcima",
+     "rok": "procesni rokovi",
+     "sank": "Gubitak spora i trošak za budžet"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Gradski pravobranilac",
+     "izbor": "Postavlja ga gradska vlast (proveriti)",
+     "razr": "?",
+     "mandat": "?",
+     "odg": [
+      {
+       "t": "Rukovodi pravobranilaštvom",
+       "rok": null,
+       "sank": "Razrešenje"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go_skupstina",
+   "n": "Skupština GO Novi Beograd",
+   "s": "Skupština GO",
+   "l": 2,
+   "c": 0,
+   "d": "Donosi statut i budžet GO, bira predsednika i veće GO. Obim poslova GO određuje Statut Grada.",
+   "o": "Statut Grada Beograda; Statut GO Novi Beograd",
+   "b": "Odbornici, biraju građani Novog Beograda",
+   "k": [
+    "skupstina"
+   ],
+   "odg": [
+    {
+     "t": "Usvaja budžet GO kao deo budžetskog sistema Grada",
+     "rok": "?",
+     "sank": null,
+     "izv": "Statut Grada Beograda"
+    }
+   ]
+  },
+  {
+   "id": "go_predsednik",
+   "n": "Predsednik GO Novi Beograd",
+   "s": "Predsednik GO",
+   "l": 2,
+   "c": 1,
+   "d": "Izvršni organ GO, predsedava većem GO.",
+   "o": "Statut GO Novi Beograd",
+   "b": "Bira ga Skupština GO",
+   "odg": [],
+   "funkcije": [
+    {
+     "n": "Predsednik GO",
+     "izbor": "Bira ga Skupština GO iz reda odbornika",
+     "razr": "Skupština GO",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Izvršava odluke Skupštine GO; naredbodavac je za budžet GO",
+       "rok": null,
+       "sank": "Razrešenje"
+      },
+      {
+       "t": "Prijavljuje imovinu i prihode Agenciji za sprečavanje korupcije",
+       "rok": "30 dana od izbora ili imenovanja",
+       "sank": "Prekršajna odgovornost; javno objavljivanje mere",
+       "izv": "Zakon o sprečavanju korupcije"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go_vece",
+   "n": "Veće GO Novi Beograd",
+   "s": "Veće GO",
+   "l": 2,
+   "c": 1,
+   "d": "Nadzire rad uprave GO, predlaže budžet GO.",
+   "o": "Statut GO Novi Beograd",
+   "b": "Bira ga Skupština GO",
+   "k": [
+    "izvrsni"
+   ]
+  },
+  {
+   "id": "go_uprava",
+   "n": "Uprava GO Novi Beograd",
+   "s": "Uprava GO",
+   "l": 2,
+   "c": 2,
+   "d": "Izvršava odluke organa GO; pisarnica, opšta uprava, poslovi koje Grad poveri opštini.",
+   "o": "Statut GO Novi Beograd; Odluka o upravi GO",
+   "b": "Načelnika postavlja veće GO",
+   "k": [
+    "uprava"
+   ]
+  },
+  {
+   "id": "go_komunalna_insp",
+   "n": "Komunalna inspekcija za Novi Beograd",
+   "s": "Komunalna inspekcija",
+   "l": 2,
+   "c": 2,
+   "d": "Nadzor nad komunalnim redom, održavanjem zgrada i radnim vremenom objekata. Proveriti da li je organizovana u GO ili kao jedinica Sekretarijata za inspekcijske poslove.",
+   "o": "Zakon o inspekcijskom nadzoru; Zakon o komunalnim delatnostima",
+   "b": "Proveriti",
+   "v": 1,
+   "k": [
+    "inspekcija"
+   ]
+  },
+  {
+   "id": "go_stambeni",
+   "n": "Stambeni poslovi GO (registar stambenih zajednica, prinudna uprava)",
+   "s": "Stambeni poslovi GO",
+   "l": 2,
+   "c": 2,
+   "d": "Registar stambenih zajednica i imenovanje prinudnog upravnika zgradi koja nema upravnika.",
+   "o": "Zakon o stanovanju i održavanju zgrada",
+   "b": "Deo uprave GO (proveriti da li je posao Grada ili GO)",
+   "v": 1,
+   "k": [
+    "uprava"
+   ]
+  },
+  {
+   "id": "go_komisija",
+   "n": "Komisija za predstavke i žalbe GO",
+   "s": "Komisija za predstavke",
+   "l": 2,
+   "c": 4,
+   "d": "Razmatra predstavke građana upućene organima GO.",
+   "o": "Statut / Poslovnik Skupštine GO",
+   "b": "Obrazuje je Skupština GO",
+   "v": 1,
+   "odg": [
+    {
+     "t": "Razmatra predstavke građana i predlaže mere",
+     "rok": "?",
+     "sank": null
+    }
+   ],
+   "funkcije": []
+  },
+  {
+   "id": "go_ps",
+   "n": "Policijska stanica Novi Beograd",
+   "s": "PS Novi Beograd",
+   "l": 2,
+   "c": 5,
+   "d": "Javni red i mir, intervencije 24/7, saobraćajni prekršaji (zajedno sa saobraćajnom policijom).",
+   "o": "Zakon o policiji; Zakon o javnom redu i miru",
+   "b": "Deo PU za grad Beograd",
+   "k": [
+    "policija"
+   ]
+  },
+  {
+   "id": "gr_biraci",
+   "n": "Građani (birači)",
+   "s": "Građani (birači)",
+   "l": 3,
+   "c": 0,
+   "d": "Izvor legitimiteta: biraju sve predstavničke organe. Mogu podneti predstavku, peticiju, građansku inicijativu, zahtev za informacije.",
+   "o": "Ustav; Zakon o referendumu i narodnoj inicijativi",
+   "b": "-",
+   "odg": [],
+   "funkcije": [
+    {
+     "n": "Građanin",
+     "izbor": "-",
+     "razr": "-",
+     "mandat": null,
+     "odg": [
+      {
+       "t": "Može da podnese predstavku, zahtev za informacije ili građansku inicijativu i da učestvuje na zboru građana",
+       "rok": null,
+       "sank": null,
+       "izv": "Zakon o referendumu i narodnoj inicijativi; Zakon o lokalnoj samoupravi",
+       "ovl": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gr_mz",
+   "n": "Mesne zajednice",
+   "s": "Mesne zajednice",
+   "l": 3,
+   "c": 0,
+   "d": "Najniži oblik mesne samouprave; savet MZ prenosi potrebe kraja organima GO.",
+   "o": "Zakon o lokalnoj samoupravi; Statut GO",
+   "b": "Savet MZ biraju građani sa područja MZ",
+   "v": 1,
+   "odg": [],
+   "funkcije": [
+    {
+     "n": "Savet mesne zajednice",
+     "izbor": "Biraju ga građani sa područja MZ",
+     "razr": "?",
+     "mandat": "?",
+     "odg": [
+      {
+       "t": "Prenosi potrebe kraja organima GO i Grada",
+       "rok": null,
+       "sank": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gr_sz",
+   "n": "Stambena zajednica (skupština stanara, upravnik)",
+   "s": "Stambena zajednica",
+   "l": 3,
+   "c": 1,
+   "d": "Pravno lice zgrade: odgovorna za održavanje zajedničkih delova (lift, krov, ulaz, unutrašnje instalacije).",
+   "o": "Zakon o stanovanju i održavanju zgrada (2016)",
+   "b": "Upravnika bira skupština stambene zajednice",
+   "odg": [
+    {
+     "t": "Održava zajedničke delove zgrade i plaća tekuće održavanje",
+     "rok": null,
+     "sank": "Komunalna inspekcija; prinudna uprava",
+     "izv": "Zakon o stanovanju i održavanju zgrada"
+    },
+    {
+     "t": "Upisuje se u registar stambenih zajednica",
+     "rok": "?",
+     "sank": "Prekršajna odgovornost",
+     "izv": "Zakon o stanovanju i održavanju zgrada"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Upravnik",
+     "izbor": "Bira ga skupština stambene zajednice",
+     "razr": "Skupština stambene zajednice",
+     "mandat": "?",
+     "odg": [
+      {
+       "t": "Izvršava odluke skupštine, organizuje održavanje i hitne popravke",
+       "rok": null,
+       "sank": "Razrešenje"
+      }
+     ]
+    },
+    {
+     "n": "Profesionalni (prinudni) upravnik",
+     "izbor": "Imenuje ga lokalna samouprava sa liste kada zgrada ne izabere upravnika",
+     "razr": "Lokalna samouprava, ili kad zgrada izabere svog upravnika",
+     "mandat": "Dok zgrada ne izabere upravnika",
+     "odg": [
+      {
+       "t": "Obavlja poslove upravnika uz naknadu",
+       "rok": null,
+       "sank": "Razrešenje"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gr_kanali",
+   "n": "Kanali prijave (pisarnica, eUprava, kontakt centri JKP)",
+   "s": "Kanali prijave",
+   "l": 3,
+   "c": 2,
+   "d": "Ulazne tačke u sistem. Samo pisana prijava sa brojem predmeta ostavlja trag i pokreće rokove.",
+   "o": "Zakon o opštem upravnom postupku",
+   "b": "-",
+   "odg": [
+    {
+     "t": "Pisana prijava dobija broj predmeta i pokreće zakonske rokove",
+     "rok": "po ZUP-u",
+     "sank": "Žalba zbog ćutanja uprave",
+     "izv": "Zakon o opštem upravnom postupku"
+    }
+   ],
+   "funkcije": []
+  },
+  {
+   "id": "gr_nvo",
+   "n": "NVO, udruženja, mediji",
+   "s": "NVO i mediji",
+   "l": 3,
+   "c": 4,
+   "d": "Prate rad organa, prikupljaju prijave, pokreću postupke kod nezavisnih tela, organizuju volontere.",
+   "o": "Zakon o udruženjima",
+   "b": "-",
+   "odg": [],
+   "funkcije": [
+    {
+     "n": "Udruženje ili volonter",
+     "izbor": "Dobrovoljno",
+     "razr": "-",
+     "mandat": null,
+     "odg": [
+      {
+       "t": "Nema zakonske obaveze; može da prati, prijavljuje i pokreće postupke",
+       "rok": null,
+       "sank": null,
+       "ovl": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "veze": [
+  [
+   "gr_biraci",
+   "r_skupstina",
+   "bira"
+  ],
+  [
+   "gr_biraci",
+   "r_predsednik",
+   "bira"
+  ],
+  [
+   "gr_biraci",
+   "g_skupstina",
+   "bira"
+  ],
+  [
+   "gr_biraci",
+   "go_skupstina",
+   "bira"
+  ],
+  [
+   "gr_biraci",
+   "gr_mz",
+   "bira"
+  ],
+  [
+   "r_skupstina",
+   "r_odbori",
+   "osniva"
+  ],
+  [
+   "r_skupstina",
+   "r_vlada",
+   "bira"
+  ],
+  [
+   "r_odbori",
+   "r_vlada",
+   "nadzire"
+  ],
+  [
+   "r_skupstina",
+   "r_zastitnik",
+   "bira"
+  ],
+  [
+   "r_skupstina",
+   "r_poverenik",
+   "bira"
+  ],
+  [
+   "r_skupstina",
+   "r_ravnopravnost",
+   "bira"
+  ],
+  [
+   "r_skupstina",
+   "r_dri",
+   "bira"
+  ],
+  [
+   "r_skupstina",
+   "r_acas",
+   "bira"
+  ],
+  [
+   "r_skupstina",
+   "r_rkzp",
+   "bira"
+  ],
+  [
+   "r_skupstina",
+   "r_ustavni",
+   "bira"
+  ],
+  [
+   "r_predsednik",
+   "r_vlada",
+   "predlaze"
+  ],
+  [
+   "r_vlada",
+   "r_mduls",
+   "rukovodi"
+  ],
+  [
+   "r_vlada",
+   "r_mgsi",
+   "rukovodi"
+  ],
+  [
+   "r_vlada",
+   "r_mzzs",
+   "rukovodi"
+  ],
+  [
+   "r_vlada",
+   "r_mzdr",
+   "rukovodi"
+  ],
+  [
+   "r_vlada",
+   "r_mpolj",
+   "rukovodi"
+  ],
+  [
+   "r_vlada",
+   "r_mfin",
+   "rukovodi"
+  ],
+  [
+   "r_vlada",
+   "r_mup",
+   "rukovodi"
+  ],
+  [
+   "r_vlada",
+   "r_kkin",
+   "osniva"
+  ],
+  [
+   "r_vlada",
+   "r_putevi",
+   "osniva"
+  ],
+  [
+   "r_vlada",
+   "r_eds",
+   "osniva"
+  ],
+  [
+   "r_mduls",
+   "g_skupstina",
+   "nadzire"
+  ],
+  [
+   "r_mduls",
+   "go_skupstina",
+   "nadzire"
+  ],
+  [
+   "r_mduls",
+   "go_uprava",
+   "nadzire"
+  ],
+  [
+   "r_mduls",
+   "g_inspekcije",
+   "nadzire"
+  ],
+  [
+   "r_mgsi",
+   "g_inspekcije",
+   "zalba"
+  ],
+  [
+   "r_mgsi",
+   "g_urbanizam",
+   "nadzire"
+  ],
+  [
+   "r_mzzs",
+   "g_zzs",
+   "nadzire"
+  ],
+  [
+   "r_mfin",
+   "g_skupstina",
+   "finansira"
+  ],
+  [
+   "r_kkin",
+   "g_inspekcije",
+   "koordinira"
+  ],
+  [
+   "r_mup",
+   "g_pu",
+   "rukovodi"
+  ],
+  [
+   "g_pu",
+   "go_ps",
+   "rukovodi"
+  ],
+  [
+   "r_upravni",
+   "r_mgsi",
+   "sudi"
+  ],
+  [
+   "r_upravni",
+   "g_inspekcije",
+   "sudi"
+  ],
+  [
+   "r_ustavni",
+   "g_skupstina",
+   "sudi"
+  ],
+  [
+   "r_dri",
+   "g_vece",
+   "kontrolise"
+  ],
+  [
+   "r_dri",
+   "go_vece",
+   "kontrolise"
+  ],
+  [
+   "r_acas",
+   "g_gradonacelnik",
+   "kontrolise"
+  ],
+  [
+   "r_acas",
+   "go_predsednik",
+   "kontrolise"
+  ],
+  [
+   "r_poverenik",
+   "g_vece",
+   "zalba"
+  ],
+  [
+   "r_poverenik",
+   "go_uprava",
+   "zalba"
+  ],
+  [
+   "r_zastitnik",
+   "r_mgsi",
+   "kontrolise"
+  ],
+  [
+   "r_zastitnik",
+   "r_mduls",
+   "kontrolise"
+  ],
+  [
+   "r_ravnopravnost",
+   "g_saobracaj",
+   "kontrolise"
+  ],
+  [
+   "r_rkzp",
+   "go_uprava",
+   "zalba"
+  ],
+  [
+   "g_skupstina",
+   "g_gradonacelnik",
+   "bira"
+  ],
+  [
+   "g_skupstina",
+   "g_vece",
+   "bira"
+  ],
+  [
+   "g_gradonacelnik",
+   "g_vece",
+   "predlaze"
+  ],
+  [
+   "g_skupstina",
+   "g_zastitnik",
+   "bira"
+  ],
+  [
+   "g_skupstina",
+   "g_pravobranilastvo",
+   "imenuje"
+  ],
+  [
+   "g_skupstina",
+   "g_putevi",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_beogradput",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_cistoca",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_bvk",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_be",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_zelenilo",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_osvetljenje",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_parking",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_veterina",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_gsp",
+   "osniva"
+  ],
+  [
+   "g_skupstina",
+   "g_stambeno",
+   "osniva"
+  ],
+  [
+   "g_vece",
+   "g_saobracaj",
+   "nadzire"
+  ],
+  [
+   "g_vece",
+   "g_prevoz",
+   "nadzire"
+  ],
+  [
+   "g_vece",
+   "g_komunalni",
+   "nadzire"
+  ],
+  [
+   "g_vece",
+   "g_energetika",
+   "nadzire"
+  ],
+  [
+   "g_vece",
+   "g_zzs",
+   "nadzire"
+  ],
+  [
+   "g_vece",
+   "g_urbanizam",
+   "nadzire"
+  ],
+  [
+   "g_vece",
+   "g_inspekcije",
+   "nadzire"
+  ],
+  [
+   "g_vece",
+   "g_milicija",
+   "nadzire"
+  ],
+  [
+   "g_komunalni",
+   "g_cistoca",
+   "nadzire"
+  ],
+  [
+   "g_komunalni",
+   "g_bvk",
+   "nadzire"
+  ],
+  [
+   "g_komunalni",
+   "g_zelenilo",
+   "nadzire"
+  ],
+  [
+   "g_komunalni",
+   "g_veterina",
+   "nadzire"
+  ],
+  [
+   "g_komunalni",
+   "g_stambeno",
+   "nadzire"
+  ],
+  [
+   "g_energetika",
+   "g_be",
+   "nadzire"
+  ],
+  [
+   "g_energetika",
+   "g_osvetljenje",
+   "nadzire"
+  ],
+  [
+   "g_saobracaj",
+   "g_putevi",
+   "nadzire"
+  ],
+  [
+   "g_saobracaj",
+   "g_parking",
+   "nadzire"
+  ],
+  [
+   "g_putevi",
+   "g_beogradput",
+   "nadzire"
+  ],
+  [
+   "g_prevoz",
+   "g_gsp",
+   "nadzire"
+  ],
+  [
+   "g_inspekcije",
+   "go_komunalna_insp",
+   "rukovodi"
+  ],
+  [
+   "g_milicija",
+   "g_prekrsajni",
+   "prijava"
+  ],
+  [
+   "g_inspekcije",
+   "g_prekrsajni",
+   "prijava"
+  ],
+  [
+   "g_zastitnik",
+   "g_komunalni",
+   "kontrolise"
+  ],
+  [
+   "g_zastitnik",
+   "g_saobracaj",
+   "kontrolise"
+  ],
+  [
+   "g_zastitnik",
+   "go_uprava",
+   "kontrolise"
+  ],
+  [
+   "g_skupstina",
+   "go_skupstina",
+   "poverava"
+  ],
+  [
+   "g_skupstina",
+   "go_skupstina",
+   "finansira"
+  ],
+  [
+   "go_skupstina",
+   "go_predsednik",
+   "bira"
+  ],
+  [
+   "go_skupstina",
+   "go_vece",
+   "bira"
+  ],
+  [
+   "go_skupstina",
+   "go_komisija",
+   "osniva"
+  ],
+  [
+   "go_vece",
+   "go_uprava",
+   "nadzire"
+  ],
+  [
+   "go_uprava",
+   "go_stambeni",
+   "rukovodi"
+  ],
+  [
+   "go_stambeni",
+   "gr_sz",
+   "imenuje"
+  ],
+  [
+   "go_komunalna_insp",
+   "gr_sz",
+   "nadzire"
+  ],
+  [
+   "go_skupstina",
+   "gr_mz",
+   "osniva"
+  ],
+  [
+   "gr_biraci",
+   "gr_kanali",
+   "prijava"
+  ],
+  [
+   "gr_kanali",
+   "go_uprava",
+   "prijava"
+  ],
+  [
+   "gr_kanali",
+   "g_inspekcije",
+   "prijava"
+  ],
+  [
+   "gr_nvo",
+   "r_zastitnik",
+   "prijava"
+  ],
+  [
+   "gr_nvo",
+   "r_poverenik",
+   "prijava"
+  ],
+  [
+   "gr_nvo",
+   "r_tuzilastvo",
+   "prijava"
+  ],
+  [
+   "gr_nvo",
+   "g_zastitnik",
+   "prijava"
+  ],
+  [
+   "r_mgsi",
+   "r_putevi",
+   "nadzire"
+  ]
+ ],
+ "uloge": {
+  "P": "Prijava / prvi kontakt",
+  "I": "Izvršava",
+  "N": "Nadzor / inspekcija",
+  "Z": "Žalba / eskalacija",
+  "O": "Politička odgovornost",
+  "K": "Spoljna kontrola",
+  "S": "Sud",
+  "C": "Kanal predlaganja",
+  "U": "Usvaja / odlučuje",
+  "F": "Finansira",
+  "M": "Partner / podrška"
+ },
+ "tipoviBagova": [
+  {
+   "id": "arhitektura",
+   "n": "Arhitektura",
+   "d": "Rupa (niko nije nadležan), preklapanje (više organa za istu stvar), nejasna granica, nedostaje povratna sprega.",
+   "lek": "Izmena zakona, statuta ili gradske odluke",
+   "ko": "Narodna skupština i odbori; Skupština Grada; Skupština GO"
+  },
+  {
+   "id": "proces",
+   "n": "Proces",
+   "d": "Nadležnost postoji, ali procedura ne radi: nema broja predmeta, roka, javnog statusa, razmene podataka.",
+   "lek": "Interni akt, digitalizacija, standard usluge",
+   "ko": "Gradsko veće, nadležni sekretarijat, MDULS"
+  },
+  {
+   "id": "kapacitet",
+   "n": "Kapacitet",
+   "d": "Nedostaju ljudi, vozila, novac ili znanje.",
+   "lek": "Budžet, zapošljavanje, obuka, volonteri",
+   "ko": "Skupština Grada (budžet), JKP, NVO"
+  },
+  {
+   "id": "odgovornost",
+   "n": "Odgovornost",
+   "d": "Uloga je dobro postavljena, a nosilac funkcije je ne izvršava.",
+   "lek": "Razrešenje, izbori, prekršajna ili krivična odgovornost",
+   "ko": "Organ koji bira ili imenuje; birači; tužilaštvo"
+  }
+ ],
+ "problemi": [
+  {
+   "id": "rupa",
+   "n": "Rupa na ulici, oštećen kolovoz",
+   "o": "Saobraćaj",
+   "osnov": "Zakon o putevima; Zakon o komunalnim delatnostima",
+   "koraci": [
+    [
+     "P",
+     "g_putevi",
+     "Upravljač gradskih ulica: prijava oštećenja i nalog za sanaciju"
+    ],
+    [
+     "I",
+     "g_beogradput",
+     "Izvodi sanaciju po nalogu upravljača"
+    ],
+    [
+     "N",
+     "g_saobracaj",
+     "Program održavanja, nadzor nad upravljačem"
+    ],
+    [
+     "O",
+     "g_vece",
+     "Nadzire gradsku upravu, predlaže budžet za održavanje"
+    ],
+    [
+     "O",
+     "g_skupstina",
+     "Usvaja budžet; odbornička pitanja"
+    ],
+    [
+     "K",
+     "g_zastitnik",
+     "Ako prijava ostane bez odgovora"
+    ],
+    [
+     "S",
+     "g_pravobranilastvo",
+     "Odštetni zahtev za štetu na vozilu ide protiv Grada"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Autoput i neke deonice kroz Novi Beograd su državni putevi: nadležan je JP Putevi Srbije, ne Grad. Sa ulice to niko ne može da zna."
+    ],
+    [
+     "proces",
+     "Prijava nema javni status ni rok, pa se ne vidi gde je zapela."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "smece",
+   "n": "Nepokupljeno smeće, pun kontejner",
+   "o": "Komunalno",
+   "osnov": "Zakon o komunalnim delatnostima; Zakon o upravljanju otpadom",
+   "koraci": [
+    [
+     "P",
+     "g_cistoca",
+     "Kontakt centar JKP; iznošenje i odvoženje otpada"
+    ],
+    [
+     "N",
+     "g_komunalni",
+     "Prati program poslovanja JKP"
+    ],
+    [
+     "N",
+     "go_komunalna_insp",
+     "Nalaže otklanjanje nedostataka"
+    ],
+    [
+     "O",
+     "g_skupstina",
+     "Osnivač JKP, imenuje direktora"
+    ],
+    [
+     "K",
+     "g_zastitnik",
+     "Ako se prijave ponavljaju bez rezultata"
+    ]
+   ],
+   "bagovi": [
+    [
+     "proces",
+     "Prijave koje primi kontakt centar JKP i prijave koje primi inspekcija vode se u dva odvojena sistema."
+    ],
+    [
+     "kapacitet",
+     "Broj vozila i posada nije srazmeran gustini stanovanja u blokovima."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "deponija",
+   "n": "Divlja deponija, šut na zelenoj površini",
+   "o": "Komunalno",
+   "osnov": "Zakon o upravljanju otpadom; Zakon o komunalnoj miliciji",
+   "koraci": [
+    [
+     "P",
+     "go_komunalna_insp",
+     "Utvrđuje stanje, nalaže uklanjanje"
+    ],
+    [
+     "N",
+     "g_milicija",
+     "Zatiče počinioca, izdaje prekršajni nalog"
+    ],
+    [
+     "I",
+     "g_cistoca",
+     "Uklanja otpad po nalogu"
+    ],
+    [
+     "N",
+     "g_zzs",
+     "Ako je u pitanju opasan otpad ili zagađenje"
+    ],
+    [
+     "Z",
+     "r_mzzs",
+     "Republička inspekcija za određene vrste otpada"
+    ],
+    [
+     "S",
+     "g_prekrsajni",
+     "Prekršajni postupak protiv počinioca"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Ko plaća uklanjanje kad je počinilac nepoznat, a parcela nije gradska? Nadležnost zavisi od vlasništva nad zemljištem."
+    ],
+    [
+     "kapacitet",
+     "Premalo terenskih inspektora u odnosu na površinu opštine."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "rasveta",
+   "n": "Ugašena javna rasveta",
+   "o": "Komunalno",
+   "osnov": "Zakon o komunalnim delatnostima",
+   "koraci": [
+    [
+     "P",
+     "g_osvetljenje",
+     "Kontakt centar JKP radi 24 časa"
+    ],
+    [
+     "N",
+     "g_energetika",
+     "Finansira i naručuje radove, nadzire JKP"
+    ],
+    [
+     "O",
+     "g_vece",
+     "Nadzire sekretarijat"
+    ],
+    [
+     "O",
+     "g_skupstina",
+     "Osnivač JKP"
+    ],
+    [
+     "K",
+     "g_zastitnik",
+     "Ako kvar traje mesecima"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Deo svetiljki nije upisan u sistem JKP (npr. postavljene uz zgrade ili parkove), pa „nemaju vlasnika“ i niko ih ne popravlja. Takav slučaj iz Mirijeva opisale su Novosti."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "parking",
+   "n": "Nepropisno parkiranje na trotoaru ili zelenilu",
+   "o": "Saobraćaj",
+   "osnov": "Zakon o bezbednosti saobraćaja na putevima; Zakon o komunalnoj miliciji",
+   "koraci": [
+    [
+     "P",
+     "g_milicija",
+     "Vozila na zelenim i javnim površinama van kolovoza"
+    ],
+    [
+     "P",
+     "go_ps",
+     "Saobraćajna policija: trotoar, kolovoz, ugrožavanje bezbednosti"
+    ],
+    [
+     "I",
+     "g_parking",
+     "Premeštanje vozila (pauk) po nalogu ovlašćenog lica"
+    ],
+    [
+     "N",
+     "g_saobracaj",
+     "Režim parkiranja, stubići, signalizacija"
+    ],
+    [
+     "O",
+     "g_vece",
+     "Nadzire gradsku upravu"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Za istu situaciju na ulici postoje tri organa, podeljena po vrsti površine. Građanin ne zna koga da zove, a organi se međusobno upućuju."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "buka",
+   "n": "Buka iz kafića ili bašte noću",
+   "o": "Javni red",
+   "osnov": "Zakon o javnom redu i miru; Zakon o zaštiti od buke u životnoj sredini",
+   "koraci": [
+    [
+     "P",
+     "go_ps",
+     "Narušavanje javnog reda i mira: jedina služba dostupna 24/7"
+    ],
+    [
+     "N",
+     "g_zzs",
+     "Merenje buke, inspekcija za zaštitu životne sredine"
+    ],
+    [
+     "N",
+     "g_milicija",
+     "Radno vreme i bašta na javnoj površini"
+    ],
+    [
+     "S",
+     "g_prekrsajni",
+     "Prekršajni postupak"
+    ],
+    [
+     "O",
+     "g_skupstina",
+     "Gradska odluka o radnom vremenu ugostiteljskih objekata"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Inspektori koji mere buku ne rade noću, kad buka nastaje, a policija nema merni uređaj. Zato dokaz ostaje neobezbeđen."
+    ],
+    [
+     "proces",
+     "Ponovljene prijave za isti objekat se ne povezuju u jedan predmet."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "gradnja",
+   "n": "Bespravna gradnja ili dogradnja",
+   "o": "Urbanizam",
+   "osnov": "Zakon o planiranju i izgradnji; Krivični zakonik",
+   "koraci": [
+    [
+     "P",
+     "g_inspekcije",
+     "Građevinska inspekcija (od 2018. na nivou Grada)"
+    ],
+    [
+     "N",
+     "g_urbanizam",
+     "Da li postoji dozvola ili zahtev za ozakonjenje"
+    ],
+    [
+     "Z",
+     "r_mgsi",
+     "Drugostepeni organ; republička inspekcija za objekte koje odobrava Ministarstvo"
+    ],
+    [
+     "S",
+     "r_upravni",
+     "Upravni spor protiv konačnog rešenja"
+    ],
+    [
+     "S",
+     "r_tuzilastvo",
+     "Krivično delo gradnje bez dozvole"
+    ],
+    [
+     "K",
+     "g_zastitnik",
+     "Ako se rešenje ne izvršava"
+    ]
+   ],
+   "bagovi": [
+    [
+     "odgovornost",
+     "Rešenja o rušenju postoje, a izvršenje zavisi od budžeta i volje rukovodstva."
+    ],
+    [
+     "arhitektura",
+     "Paralelni postupak ozakonjenja može zaustaviti inspekcijski postupak."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "psi",
+   "n": "Napušteni psi i mačke",
+   "o": "Komunalno",
+   "osnov": "Zakon o dobrobiti životinja",
+   "koraci": [
+    [
+     "P",
+     "g_veterina",
+     "Hvatanje, zbrinjavanje, prihvatilište"
+    ],
+    [
+     "N",
+     "g_komunalni",
+     "Osnivački nadzor, program kontrole populacije"
+    ],
+    [
+     "N",
+     "r_mpolj",
+     "Veterinarska inspekcija: dobrobit životinja u prihvatilištu"
+    ],
+    [
+     "O",
+     "g_skupstina",
+     "Budžet programa"
+    ],
+    [
+     "K",
+     "gr_nvo",
+     "Udruženja: udomljavanje, nadzor uslova u prihvatilištu"
+    ]
+   ],
+   "bagovi": [
+    [
+     "kapacitet",
+     "Kapacitet prihvatilišta i obim sterilizacije su manji od broja životinja."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "zelenilo",
+   "n": "Opasno drvo, zapuštena zelena površina",
+   "o": "Komunalno",
+   "osnov": "Zakon o komunalnim delatnostima; gradska odluka o zelenim površinama",
+   "koraci": [
+    [
+     "P",
+     "g_zelenilo",
+     "Održavanje javnog zelenila i drveća"
+    ],
+    [
+     "N",
+     "g_komunalni",
+     "Program održavanja javnih zelenih površina"
+    ],
+    [
+     "N",
+     "go_komunalna_insp",
+     "Nalaže otklanjanje opasnosti"
+    ],
+    [
+     "O",
+     "g_vece",
+     "Nadzire gradsku upravu"
+    ],
+    [
+     "K",
+     "gr_nvo",
+     "Volonterske akcije sadnje i održavanja"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Zelenilo između zgrada u blokovima: da li je javna površina (JKP) ili zemljište zgrade (stambena zajednica)? To zavisi od katastra, a građanin to ne vidi."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "voda",
+   "n": "Curenje vode, izlivanje kanalizacije",
+   "o": "Komunalno",
+   "osnov": "Zakon o komunalnim delatnostima; Zakon o sanitarnom nadzoru",
+   "koraci": [
+    [
+     "P",
+     "g_bvk",
+     "Dežurna služba 24 časa"
+    ],
+    [
+     "N",
+     "g_komunalni",
+     "Nadzor nad JKP"
+    ],
+    [
+     "N",
+     "r_mzdr",
+     "Sanitarna inspekcija: ispravnost vode za piće"
+    ],
+    [
+     "I",
+     "gr_sz",
+     "Ako je kvar iza vodomera, u instalaciji zgrade"
+    ],
+    [
+     "O",
+     "g_vece",
+     "Saglasnost na cene i program"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Do vodomera je nadležan JKP, a iza vodomera zgrada. Kvarovi na samoj granici se prebacuju."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "grejanje",
+   "n": "Grejanje ne radi ili slabo greje",
+   "o": "Komunalno",
+   "osnov": "Zakon o energetici; gradska odluka o snabdevanju toplotnom energijom",
+   "koraci": [
+    [
+     "P",
+     "g_be",
+     "Kontakt centar; reklamacija i umanjenje računa"
+    ],
+    [
+     "I",
+     "gr_sz",
+     "Ako je kvar na unutrašnjoj instalaciji zgrade"
+    ],
+    [
+     "N",
+     "g_energetika",
+     "Nadzor nad JKP"
+    ],
+    [
+     "O",
+     "g_vece",
+     "Saglasnost na cene"
+    ],
+    [
+     "K",
+     "g_zastitnik",
+     "Ako reklamacija ne bude rešena"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Granica nadležnosti je toplotna podstanica. Kvarovi „između“ JKP i zgrade se prebacuju."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "zgrada",
+   "n": "Pokvaren lift, zapuštena zgrada",
+   "o": "Stanovanje",
+   "osnov": "Zakon o stanovanju i održavanju zgrada",
+   "koraci": [
+    [
+     "P",
+     "gr_sz",
+     "Skupština stanara i upravnik odgovaraju za održavanje"
+    ],
+    [
+     "N",
+     "go_komunalna_insp",
+     "Nadzire da li stambena zajednica ispunjava obaveze"
+    ],
+    [
+     "Z",
+     "go_stambeni",
+     "Ako zgrada nema upravnika: prinudni upravnik"
+    ],
+    [
+     "I",
+     "g_stambeno",
+     "Hitne intervencije i profesionalno upravljanje (proveriti obim)"
+    ],
+    [
+     "K",
+     "g_zastitnik",
+     "Ako organ ne postupa"
+    ]
+   ],
+   "bagovi": [
+    [
+     "odgovornost",
+     "Zgrada bez aktivnog upravnika je proces bez vlasnika, a prinudni upravnik se imenuje sporo."
+    ],
+    [
+     "kapacitet",
+     "Stanari, često stariji, ne znaju kako se upravlja zgradom. Tu NVO i volonteri mogu da drže obuke za upravnike."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "prevoz",
+   "n": "Javni prevoz: kašnjenja, ukinuta linija",
+   "o": "Saobraćaj",
+   "osnov": "Zakon o prevozu putnika u drumskom saobraćaju; gradska odluka o javnom prevozu",
+   "koraci": [
+    [
+     "P",
+     "g_prevoz",
+     "Mreža linija, red vožnje, ugovori sa prevoznicima"
+    ],
+    [
+     "I",
+     "g_gsp",
+     "Prevoznik (pored privatnih prevoznika)"
+    ],
+    [
+     "O",
+     "g_vece",
+     "Nadzire sekretarijat"
+    ],
+    [
+     "O",
+     "g_skupstina",
+     "Budžet subvencija za prevoz"
+    ],
+    [
+     "K",
+     "g_zastitnik",
+     "Pritužbe putnika"
+    ]
+   ],
+   "bagovi": [
+    [
+     "proces",
+     "Nema javnih podataka o tačnosti polazaka, pa se problem ne može dokazati."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "pristupacnost",
+   "n": "Trotoar bez rampe, prepreke za osobe sa invaliditetom",
+   "o": "Saobraćaj",
+   "osnov": "Zakon o sprečavanju diskriminacije osoba sa invaliditetom; Pravilnik o tehničkim standardima pristupačnosti",
+   "koraci": [
+    [
+     "P",
+     "g_saobracaj",
+     "Projekti i regulacija saobraćaja"
+    ],
+    [
+     "I",
+     "g_putevi",
+     "Izvođenje radova na ulicama"
+    ],
+    [
+     "K",
+     "r_ravnopravnost",
+     "Pritužba zbog diskriminacije"
+    ],
+    [
+     "O",
+     "g_skupstina",
+     "Budžet za uklanjanje prepreka"
+    ],
+    [
+     "K",
+     "gr_nvo",
+     "Organizacije osoba sa invaliditetom: mapiranje prepreka"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Pristupačnost se proverava kod novih projekata, ali niko nema obavezu da popiše postojeće prepreke."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "cutanje",
+   "n": "Organ ne odgovara na prijavu (ćutanje uprave)",
+   "o": "Uprava",
+   "osnov": "Zakon o opštem upravnom postupku; Zakon o slobodnom pristupu informacijama",
+   "koraci": [
+    [
+     "P",
+     "gr_kanali",
+     "Pisana prijava sa brojem predmeta: bez toga nema traga"
+    ],
+    [
+     "Z",
+     "r_mduls",
+     "Upravna inspekcija: poštovanje rokova i postupka"
+    ],
+    [
+     "Z",
+     "r_poverenik",
+     "Ako je tražena informacija od javnog značaja"
+    ],
+    [
+     "S",
+     "r_upravni",
+     "Tužba zbog ćutanja uprave"
+    ],
+    [
+     "K",
+     "g_zastitnik",
+     "Lokalni zaštitnik građana"
+    ],
+    [
+     "K",
+     "r_zastitnik",
+     "Za organe državne uprave"
+    ]
+   ],
+   "bagovi": [
+    [
+     "proces",
+     "Usmene i telefonske prijave nemaju broj predmeta, pa sistem formalno nije ni primio problem."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "budzet",
+   "n": "Sumnja u trošenje budžeta GO ili nameštene nabavke",
+   "o": "Finansije",
+   "osnov": "Zakon o budžetskom sistemu; Zakon o javnim nabavkama; Zakon o sprečavanju korupcije",
+   "koraci": [
+    [
+     "P",
+     "r_poverenik",
+     "Prvo zahtev za pristup informacijama (ugovori, nabavke); žalba Povereniku ako je odbijen"
+    ],
+    [
+     "O",
+     "go_skupstina",
+     "Odbornička pitanja, usvajanje završnog računa"
+    ],
+    [
+     "K",
+     "r_dri",
+     "Revizija; DRI je objavila reviziju GO Novi Beograd (2024)"
+    ],
+    [
+     "Z",
+     "r_rkzp",
+     "Zahtev za zaštitu prava u nabavci (ponuđači)"
+    ],
+    [
+     "K",
+     "r_acas",
+     "Sukob interesa funkcionera"
+    ],
+    [
+     "S",
+     "r_tuzilastvo",
+     "Krivična prijava"
+    ],
+    [
+     "K",
+     "gr_nvo",
+     "Istraživački mediji i NVO koje prate trošenje novca"
+    ]
+   ],
+   "bagovi": [
+    [
+     "odgovornost",
+     "Niko javno ne prati da li su nalazi revizije ispravljeni."
+    ]
+   ],
+   "tip": "problem"
+  },
+  {
+   "id": "i-mapa",
+   "n": "Jedinstvena javna mapa prijava sa statusom i rokom",
+   "o": "Uprava",
+   "akt": "Zaključak Gradskog veća i izmena odluke o gradskoj upravi; obaveza JKP da razmenjuju podatke o prijavama",
+   "koraci": [
+    [
+     "C",
+     "gr_mz",
+     "Predlog preko saveta MZ ili odbornika"
+    ],
+    [
+     "U",
+     "g_vece",
+     "Odlučuje o uvođenju sistema u gradsku upravu"
+    ],
+    [
+     "F",
+     "g_skupstina",
+     "Sredstva u budžetu grada"
+    ],
+    [
+     "I",
+     "g_inspekcije",
+     "Inspekcije primaju i zatvaraju prijave kroz sistem"
+    ],
+    [
+     "I",
+     "g_cistoca",
+     "JKP objavljuju status prijava u istom sistemu"
+    ],
+    [
+     "K",
+     "r_poverenik",
+     "Zaštita podataka o ličnosti podnosilaca"
+    ],
+    [
+     "M",
+     "gr_nvo",
+     "NVO preuzimaju slučajeve i prate rokove"
+    ]
+   ],
+   "bagovi": [
+    [
+     "proces",
+     "Svaki JKP ima svoj kontakt centar i bazu. Bez obavezne razmene podataka mapa ostaje nepotpuna."
+    ],
+    [
+     "arhitektura",
+     "Za prijave koje prelaze granicu dva organa niko nije zadužen. Mapa to čini vidljivim, ali ne rešava."
+    ]
+   ],
+   "tip": "ideja",
+   "osnov": "Zaključak Gradskog veća i izmena odluke o gradskoj upravi; obaveza JKP da razmenjuju podatke o prijavama"
+  },
+  {
+   "id": "i-buka",
+   "n": "Noćna dežurna ekipa za buku",
+   "o": "Javni red",
+   "akt": "Sporazum o saradnji Grada i MUP-a; plan dežurstava inspekcije i komunalne milicije",
+   "koraci": [
+    [
+     "C",
+     "go_skupstina",
+     "Inicijativa odbornika GO prema Gradu"
+    ],
+    [
+     "U",
+     "g_vece",
+     "Organizuje noćna dežurstva"
+    ],
+    [
+     "F",
+     "g_skupstina",
+     "Noćni rad i merni uređaji traže sredstva"
+    ],
+    [
+     "I",
+     "g_zzs",
+     "Merenje buke noću"
+    ],
+    [
+     "I",
+     "g_milicija",
+     "Izlazak na teren"
+    ],
+    [
+     "M",
+     "go_ps",
+     "Policija obezbeđuje intervenciju"
+    ],
+    [
+     "K",
+     "r_kkin",
+     "Usklađuje inspekcije"
+    ]
+   ],
+   "bagovi": [
+    [
+     "kapacitet",
+     "Noćni rad inspektora i merni uređaji koštaju."
+    ],
+    [
+     "arhitektura",
+     "Grad i MUP imaju različite rukovodioce. Bez potpisanog sporazuma niko nije obavezan da sarađuje."
+    ]
+   ],
+   "tip": "ideja",
+   "osnov": "Sporazum o saradnji Grada i MUP-a; plan dežurstava inspekcije i komunalne milicije"
+  },
+  {
+   "id": "i-pb",
+   "n": "Participativni budžet za mesne zajednice",
+   "o": "Finansije",
+   "akt": "Odluka o budžetu GO i procedura glasanja građana",
+   "koraci": [
+    [
+     "C",
+     "gr_mz",
+     "Građani na zboru predlažu projekte i glasaju o njima"
+    ],
+    [
+     "U",
+     "go_skupstina",
+     "Izdvaja deo budžeta GO za projekte građana"
+    ],
+    [
+     "F",
+     "g_skupstina",
+     "Budžet GO zavisi od transfera Grada"
+    ],
+    [
+     "I",
+     "go_uprava",
+     "Sprovodi izabrane projekte"
+    ],
+    [
+     "K",
+     "r_dri",
+     "Revizija namenskog trošenja"
+    ],
+    [
+     "M",
+     "gr_nvo",
+     "Moderiraju glasanje i prate realizaciju"
+    ]
+   ],
+   "bagovi": [
+    [
+     "kapacitet",
+     "Budžet GO je mali, a većina komunalnih poslova je gradska."
+    ],
+    [
+     "proces",
+     "Procedura glasanja građana nije propisana i treba je doneti."
+    ]
+   ],
+   "tip": "ideja",
+   "osnov": "Odluka o budžetu GO i procedura glasanja građana"
+  },
+  {
+   "id": "i-pristup",
+   "n": "Volonterski popis prepreka za osobe sa invaliditetom",
+   "o": "Saobraćaj",
+   "akt": "Zaključak Gradskog veća o višegodišnjem planu uklanjanja prepreka",
+   "koraci": [
+    [
+     "C",
+     "gr_nvo",
+     "Volonteri popisuju prepreke blok po blok"
+    ],
+    [
+     "I",
+     "g_saobracaj",
+     "Prima popis i planira radove"
+    ],
+    [
+     "U",
+     "g_vece",
+     "Usvaja višegodišnji plan"
+    ],
+    [
+     "F",
+     "g_skupstina",
+     "Budžet plana"
+    ],
+    [
+     "I",
+     "g_putevi",
+     "Izvodi radove"
+    ],
+    [
+     "K",
+     "r_ravnopravnost",
+     "Prati sprovođenje"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Nijedan organ nema obavezu da primi i obradi popis koji naprave građani."
+    ]
+   ],
+   "tip": "ideja",
+   "osnov": "Zaključak Gradskog veća o višegodišnjem planu uklanjanja prepreka"
+  },
+  {
+   "id": "i-upravnici",
+   "n": "Škola za upravnike stambenih zajednica",
+   "o": "Stanovanje",
+   "akt": "Novi akt nije potreban; potrebni su nosilac i sredstva",
+   "koraci": [
+    [
+     "C",
+     "gr_nvo",
+     "NVO i stručnjaci drže obuke"
+    ],
+    [
+     "M",
+     "go_stambeni",
+     "Ima registar zgrada i kontakte upravnika"
+    ],
+    [
+     "F",
+     "go_skupstina",
+     "Može da finansira kroz konkurs za udruženja"
+    ],
+    [
+     "M",
+     "gr_sz",
+     "Korisnici: upravnici i stanari"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Obuka upravnika nije ničija nadležnost. Tu prazninu može da popuni NVO."
+    ]
+   ],
+   "tip": "ideja",
+   "osnov": "Novi akt nije potreban; potrebni su nosilac i sredstva"
+  },
+  {
+   "id": "i-drvece",
+   "n": "Sadnja drveća u blokovima",
+   "o": "Komunalno",
+   "akt": "Program održavanja i podizanja zelenih površina",
+   "koraci": [
+    [
+     "C",
+     "gr_sz",
+     "Stanari i MZ predlažu lokacije"
+    ],
+    [
+     "U",
+     "g_komunalni",
+     "Uvrštava sadnju u program"
+    ],
+    [
+     "F",
+     "g_skupstina",
+     "Budžet programa"
+    ],
+    [
+     "I",
+     "g_zelenilo",
+     "Proverava lokaciju i sadi"
+    ],
+    [
+     "M",
+     "gr_nvo",
+     "Volonterske akcije sadnje i zalivanja"
+    ]
+   ],
+   "bagovi": [
+    [
+     "arhitektura",
+     "Ako je zemljište zgradino, a ne javno, JKP ne sme da sadi. Prvo treba proveriti katastar."
+    ]
+   ],
+   "tip": "ideja",
+   "osnov": "Program održavanja i podizanja zelenih površina"
+  },
+  {
+   "id": "i-preporuke",
+   "n": "Javni registar izvršenja preporuka DRI i Zaštitnika",
+   "o": "Kontrola",
+   "akt": "Odluka Skupštine GO i Skupštine Grada o praćenju preporuka",
+   "koraci": [
+    [
+     "C",
+     "gr_nvo",
+     "Watchdog NVO predlaže i vodi registar"
+    ],
+    [
+     "U",
+     "go_skupstina",
+     "Obavezuje upravu GO da izveštava o svakoj preporuci"
+    ],
+    [
+     "U",
+     "g_skupstina",
+     "Isto na nivou Grada"
+    ],
+    [
+     "I",
+     "go_uprava",
+     "Izveštava o statusu preporuka"
+    ],
+    [
+     "K",
+     "r_dri",
+     "Proverava odzivne izveštaje"
+    ],
+    [
+     "K",
+     "g_zastitnik",
+     "Prati svoje preporuke"
+    ]
+   ],
+   "bagovi": [
+    [
+     "odgovornost",
+     "Ako neizvršena preporuka nema posledicu, registar ostaje samo spisak."
+    ]
+   ],
+   "tip": "ideja",
+   "osnov": "Odluka Skupštine GO i Skupštine Grada o praćenju preporuka"
+  }
+ ],
+ "izvori": [
+  [
+   "Zakon o glavnom gradu",
+   "https://www.paragraf.rs/propisi_download/zakon_o_glavnom_gradu.pdf"
+  ],
+  [
+   "Zakon o komunalnoj miliciji",
+   "https://otvoreniparlament.rs/uploads/akta/Zakon%20o%20komunalnoj%20miliciji.pdf"
+  ],
+  [
+   "Danas: Beograd preuzeo opštinske građevinske inspekcije",
+   "https://www.danas.rs/vesti/beograd/beograd-preuzeo-nadleznost-nad-opstinskim-gradjevinskim-inspekcijama/"
+  ],
+  [
+   "Grad Beograd: javno osvetljenje i Sekretarijat za energetiku",
+   "https://www.beograd.rs/en/services/electricity/a797/Electricity.html"
+  ],
+  [
+   "DRI: revizija GO Novi Beograd (2024)",
+   "https://www.dri.rs/storage/newaudits/2024-2-GO%20Novi%20Beograd.pdf"
+  ],
+  [
+   "Novosti: ugašene svetiljke u Mirijevu bez vlasnika",
+   "https://www.novosti.rs/beograd/vesti/1020302/racun-visok-vlasnika-nema-pre-11-meseci-ugasene-ulicne-svetiljke-blizini-doma-zdravlja-mirijevu"
+  ]
+ ],
+ "vrste": {
+  "skupstina": {
+   "n": "Predstavnički organ",
+   "odg": [
+    {
+     "t": "Nadzire rad izvršne vlasti i razmatra njene izveštaje",
+     "rok": null,
+     "sank": "Razrešenje izvršnih organa ili izglasavanje nepoverenja",
+     "izv": "Ustav; Zakon o lokalnoj samoupravi"
+    },
+    {
+     "t": "Održava javne sednice i objavljuje akte u službenom glasilu",
+     "rok": "?",
+     "sank": null
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Odbornik / poslanik",
+     "izbor": "Biraju ga građani sa izborne liste",
+     "razr": "Ne može se opozvati; mandat prestaje ostavkom ili istekom",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Učestvuje u radu i glasa o odlukama",
+       "rok": null,
+       "sank": null
+      },
+      {
+       "t": "Može da postavlja pitanja izvršnoj vlasti",
+       "rok": "?",
+       "sank": null,
+       "ovl": true
+      },
+      {
+       "t": "Prijavljuje imovinu i prihode Agenciji za sprečavanje korupcije",
+       "rok": "30 dana od izbora ili imenovanja",
+       "sank": "Prekršajna odgovornost; javno objavljivanje mere",
+       "izv": "Zakon o sprečavanju korupcije"
+      }
+     ]
+    },
+    {
+     "n": "Predsednik skupštine",
+     "izbor": "Bira ga skupština iz svog sastava",
+     "razr": "Skupština",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Saziva sednice i rukovodi njima",
+       "rok": "?",
+       "sank": "Razrešenje"
+      }
+     ]
+    }
+   ]
+  },
+  "izvrsni": {
+   "n": "Kolegijalni izvršni organ",
+   "odg": [
+    {
+     "t": "Utvrđuje predlog budžeta i dostavlja ga skupštini",
+     "rok": "?",
+     "sank": null,
+     "izv": "Zakon o budžetskom sistemu"
+    },
+    {
+     "t": "Nadzire rad uprave i poništava njene nezakonite akte",
+     "rok": null,
+     "sank": null
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Član veća",
+     "izbor": "Bira ga skupština na predlog nosioca izvršne funkcije",
+     "razr": "Skupština",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Odgovara za oblast koja mu je poverena",
+       "rok": null,
+       "sank": "Razrešenje"
+      },
+      {
+       "t": "Prijavljuje imovinu i prihode Agenciji za sprečavanje korupcije",
+       "rok": "30 dana od izbora ili imenovanja",
+       "sank": "Prekršajna odgovornost; javno objavljivanje mere",
+       "izv": "Zakon o sprečavanju korupcije"
+      }
+     ]
+    }
+   ]
+  },
+  "ministarstvo": {
+   "n": "Ministarstvo",
+   "odg": [
+    {
+     "t": "Rešava zahteve građana u upravnom postupku",
+     "rok": "30 dana; 60 ako se vodi ispitni postupak",
+     "sank": "Žalba zbog ćutanja uprave; disciplinska odgovornost službenika",
+     "izv": "Zakon o opštem upravnom postupku"
+    },
+    {
+     "t": "Daje informacije od javnog značaja na zahtev",
+     "rok": "15 dana",
+     "sank": "Žalba Povereniku; prekršajna odgovornost rukovodioca",
+     "izv": "Zakon o slobodnom pristupu informacijama od javnog značaja"
+    },
+    {
+     "t": "Objavljuje i ažurira informator o radu",
+     "rok": "?",
+     "sank": "Prekršajna odgovornost",
+     "izv": "Zakon o slobodnom pristupu informacijama od javnog značaja"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Ministar",
+     "izbor": "Bira ga Narodna skupština u sastavu Vlade",
+     "razr": "Narodna skupština, na predlog predsednika Vlade ili nepoverenjem",
+     "mandat": "Mandat Vlade",
+     "odg": [
+      {
+       "t": "Odgovara Vladi i Skupštini za rad ministarstva",
+       "rok": null,
+       "sank": "Razrešenje"
+      },
+      {
+       "t": "Prijavljuje imovinu i prihode Agenciji za sprečavanje korupcije",
+       "rok": "30 dana od izbora ili imenovanja",
+       "sank": "Prekršajna odgovornost; javno objavljivanje mere",
+       "izv": "Zakon o sprečavanju korupcije"
+      }
+     ]
+    },
+    {
+     "n": "Službenik",
+     "izbor": "Javni konkurs",
+     "razr": "Disciplinski postupak",
+     "mandat": null,
+     "odg": [
+      {
+       "t": "Postupa po predmetu u zakonskom roku",
+       "rok": "po ZUP-u",
+       "sank": "Disciplinska odgovornost"
+      }
+     ]
+    }
+   ]
+  },
+  "uprava": {
+   "n": "Organ uprave",
+   "odg": [
+    {
+     "t": "Rešava zahteve građana u upravnom postupku",
+     "rok": "30 dana; 60 ako se vodi ispitni postupak",
+     "sank": "Žalba zbog ćutanja uprave; disciplinska odgovornost službenika",
+     "izv": "Zakon o opštem upravnom postupku"
+    },
+    {
+     "t": "Daje informacije od javnog značaja na zahtev",
+     "rok": "15 dana",
+     "sank": "Žalba Povereniku; prekršajna odgovornost rukovodioca",
+     "izv": "Zakon o slobodnom pristupu informacijama od javnog značaja"
+    },
+    {
+     "t": "Objavljuje i ažurira informator o radu",
+     "rok": "?",
+     "sank": "Prekršajna odgovornost",
+     "izv": "Zakon o slobodnom pristupu informacijama od javnog značaja"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Rukovodilac (sekretar ili načelnik)",
+     "izbor": "Postavlja ga izvršni organ (Gradsko veće ili veće GO)",
+     "razr": "Organ koji ga postavlja",
+     "mandat": "5 godina (proveriti za sekretare Grada)",
+     "odg": [
+      {
+       "t": "Organizuje rad i odgovara za zakonitost rada organa",
+       "rok": null,
+       "sank": "Razrešenje"
+      }
+     ]
+    },
+    {
+     "n": "Službenik",
+     "izbor": "Javni konkurs",
+     "razr": "Disciplinski postupak",
+     "mandat": null,
+     "odg": [
+      {
+       "t": "Postupa po predmetu u zakonskom roku",
+       "rok": "po ZUP-u",
+       "sank": "Disciplinska odgovornost"
+      }
+     ]
+    }
+   ]
+  },
+  "inspekcija": {
+   "n": "Inspekcija",
+   "odg": [
+    {
+     "t": "Postupa po predstavkama građana i obaveštava podnosioca o ishodu",
+     "rok": "?",
+     "sank": "Disciplinska odgovornost inspektora",
+     "izv": "Zakon o inspekcijskom nadzoru"
+    },
+    {
+     "t": "Donosi godišnji plan nadzora i objavljuje godišnji izveštaj o radu",
+     "rok": "?",
+     "sank": null,
+     "izv": "Zakon o inspekcijskom nadzoru"
+    },
+    {
+     "t": "Podnosi prekršajne i krivične prijave protiv prekršilaca",
+     "rok": null,
+     "sank": null
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Inspektor",
+     "izbor": "Javni konkurs i položen stručni ispit",
+     "razr": "Disciplinski postupak",
+     "mandat": null,
+     "odg": [
+      {
+       "t": "Izriče mere i kontroliše njihovo izvršenje",
+       "rok": null,
+       "sank": "Disciplinska i krivična odgovornost (nesavestan rad)"
+      }
+     ]
+    }
+   ]
+  },
+  "milicija": {
+   "n": "Komunalna milicija",
+   "odg": [
+    {
+     "t": "Održava komunalni red na javnim površinama",
+     "rok": null,
+     "sank": null,
+     "izv": "Zakon o komunalnoj miliciji"
+    },
+    {
+     "t": "Prima pritužbe građana na rad komunalnih milicionera",
+     "rok": "?",
+     "sank": "Disciplinska odgovornost",
+     "izv": "Zakon o komunalnoj miliciji"
+    },
+    {
+     "t": "Izdaje prekršajne naloge i podnosi zahteve prekršajnom sudu",
+     "rok": null,
+     "sank": null
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Komunalni milicioner",
+     "izbor": "Javni konkurs i obuka",
+     "razr": "Disciplinski postupak",
+     "mandat": null,
+     "odg": [
+      {
+       "t": "Postupa po prijavama i na terenu",
+       "rok": null,
+       "sank": "Disciplinska odgovornost"
+      }
+     ]
+    },
+    {
+     "n": "Načelnik komunalne milicije",
+     "izbor": "Postavlja ga gradska vlast (proveriti)",
+     "razr": "?",
+     "mandat": "?",
+     "odg": [
+      {
+       "t": "Organizuje rad i izveštava o radu",
+       "rok": "?",
+       "sank": "Razrešenje"
+      }
+     ]
+    }
+   ]
+  },
+  "jp": {
+   "n": "Javno (komunalno) preduzeće",
+   "odg": [
+    {
+     "t": "Donosi godišnji program poslovanja i dostavlja ga osnivaču",
+     "rok": "do 1. decembra za narednu godinu",
+     "sank": "Razrešenje direktora",
+     "izv": "Zakon o javnim preduzećima"
+    },
+    {
+     "t": "Izveštava osnivača o realizaciji programa",
+     "rok": "tromesečno",
+     "sank": "Razrešenje direktora",
+     "izv": "Zakon o javnim preduzećima"
+    },
+    {
+     "t": "Odgovara na reklamacije korisnika",
+     "rok": "8 dana",
+     "sank": "Prekršajna odgovornost; tržišna inspekcija",
+     "izv": "Zakon o zaštiti potrošača"
+    },
+    {
+     "t": "Pruža uslugu propisanog kvaliteta i bez prekida",
+     "rok": null,
+     "sank": "Komunalna inspekcija; umanjenje računa",
+     "izv": "Zakon o komunalnim delatnostima"
+    },
+    {
+     "t": "Vršilac dužnosti direktora sme da bude imenovan najduže na godinu dana",
+     "rok": "1 godina",
+     "sank": null,
+     "izv": "Zakon o javnim preduzećima"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Direktor",
+     "izbor": "Imenuje ga osnivač po javnom konkursu",
+     "razr": "Osnivač, npr. ako ne ostvari program poslovanja",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Odgovara za zakonitost rada i ostvarivanje programa",
+       "rok": null,
+       "sank": "Razrešenje; krivična odgovornost"
+      },
+      {
+       "t": "Prijavljuje imovinu i prihode Agenciji za sprečavanje korupcije",
+       "rok": "30 dana od izbora ili imenovanja",
+       "sank": "Prekršajna odgovornost; javno objavljivanje mere",
+       "izv": "Zakon o sprečavanju korupcije"
+      }
+     ]
+    },
+    {
+     "n": "Nadzorni odbor",
+     "izbor": "Imenuje ga osnivač",
+     "razr": "Osnivač",
+     "mandat": "4 godine",
+     "odg": [
+      {
+       "t": "Nadzire rad direktora i usvaja izveštaje o realizaciji programa",
+       "rok": "tromesečno",
+       "sank": "Razrešenje"
+      }
+     ]
+    }
+   ]
+  },
+  "drustvo": {
+   "n": "Privredno društvo u javnom vlasništvu",
+   "odg": [
+    {
+     "t": "Odgovara na reklamacije korisnika",
+     "rok": "8 dana",
+     "sank": "Prekršajna odgovornost",
+     "izv": "Zakon o zaštiti potrošača"
+    },
+    {
+     "t": "Isporučuje uslugu propisanog kvaliteta; nadzor vrši regulator (Agencija za energetiku)",
+     "rok": null,
+     "sank": "Mere regulatora",
+     "izv": "Zakon o energetici"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Direktor",
+     "izbor": "Organi društva i matičnog preduzeća",
+     "razr": "Organi društva",
+     "mandat": "?",
+     "odg": [
+      {
+       "t": "Odgovara za poslovanje društva",
+       "rok": null,
+       "sank": "Razrešenje"
+      }
+     ]
+    }
+   ]
+  },
+  "nezavisno": {
+   "n": "Nezavisno kontrolno telo",
+   "odg": [
+    {
+     "t": "Podnosi godišnji izveštaj skupštini koja ga bira",
+     "rok": "?",
+     "sank": null
+    },
+    {
+     "t": "Postupa po pritužbama i žalbama građana",
+     "rok": "?",
+     "sank": null
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Rukovodilac (zaštitnik, poverenik, predsednik)",
+     "izbor": "Bira ga skupština",
+     "razr": "Skupština, samo iz zakonom propisanih razloga",
+     "mandat": "?",
+     "odg": [
+      {
+       "t": "Samostalno i nezavisno obavlja posao",
+       "rok": null,
+       "sank": "Razrešenje iz zakonskih razloga"
+      },
+      {
+       "t": "Prijavljuje imovinu i prihode Agenciji za sprečavanje korupcije",
+       "rok": "30 dana od izbora ili imenovanja",
+       "sank": "Prekršajna odgovornost; javno objavljivanje mere",
+       "izv": "Zakon o sprečavanju korupcije"
+      }
+     ]
+    }
+   ]
+  },
+  "sud": {
+   "n": "Sud",
+   "odg": [
+    {
+     "t": "Odlučuje u razumnom roku",
+     "rok": "razuman rok",
+     "sank": "Zahtev za zaštitu prava na suđenje u razumnom roku; naknada",
+     "izv": "Zakon o zaštiti prava na suđenje u razumnom roku"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Sudija",
+     "izbor": "Bira ga Visoki savet sudstva",
+     "razr": "Visoki savet sudstva iz zakonskih razloga",
+     "mandat": "Stalna funkcija",
+     "odg": [
+      {
+       "t": "Sudi nezavisno i nepristrasno",
+       "rok": null,
+       "sank": "Disciplinska odgovornost; razrešenje"
+      }
+     ]
+    }
+   ]
+  },
+  "policija": {
+   "n": "Policija",
+   "odg": [
+    {
+     "t": "Interveniše po prijavama 24 časa",
+     "rok": "hitno",
+     "sank": "Disciplinska odgovornost",
+     "izv": "Zakon o policiji"
+    },
+    {
+     "t": "Prima pritužbe građana na rad policijskih službenika",
+     "rok": "?",
+     "sank": "Disciplinska odgovornost",
+     "izv": "Zakon o policiji"
+    }
+   ],
+   "funkcije": [
+    {
+     "n": "Policijski službenik",
+     "izbor": "Prijem u službu",
+     "razr": "Disciplinski postupak",
+     "mandat": null,
+     "odg": [
+      {
+       "t": "Postupa zakonito i srazmerno",
+       "rok": null,
+       "sank": "Disciplinska i krivična odgovornost"
+      }
+     ]
+    },
+    {
+     "n": "Starešina (komandir stanice, načelnik uprave)",
+     "izbor": "Postavlja ga MUP",
+     "razr": "MUP",
+     "mandat": null,
+     "odg": [
+      {
+       "t": "Odgovara za stanje bezbednosti na svom području",
+       "rok": null,
+       "sank": "Razrešenje"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
