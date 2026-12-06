@@ -1,0 +1,46 @@
+name: Deploy na Hetzner
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Provera podataka
+        run: |
+          python3 - <<'EOF'
+          import json
+          d = json.load(open('public/data.json'))
+          ids = {n['id'] for n in d['cvorovi']}
+          bad = [e for e in d['veze'] if e[0] not in ids or e[1] not in ids or e[2] not in d['tipoviVeza']]
+          bad += [(p['id'], k[1]) for p in d['problemi'] for k in p['koraci'] if k[1] not in ids or k[0] not in d['uloge']]
+          assert not bad, f'Neispravne reference u data.json: {bad}'
+          print(f"OK: {len(ids)} organa, {len(d['veze'])} veza, {len(d['problemi'])} stavki")
+          EOF
+
+      - name: SSH ključ
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Kopiranje na server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+        run: |
+          rsync -rlvz --delete --chmod=D755,F644 -e "ssh -p $PORT" public/ "$USER@$HOST:/var/www/mapa-drzave/"
