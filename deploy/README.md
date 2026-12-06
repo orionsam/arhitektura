@@ -24,7 +24,7 @@ U repozitorijumu: Settings → Secrets and variables → Actions → New reposit
 | Ime | Vrednost |
 |---|---|
 | `DEPLOY_HOST` | IP adresa ili domen servera |
-| `DEPLOY_USER` | `deploy` |
+| `DEPLOY_USER` | `arhitektura` |
 | `DEPLOY_KEY` | ceo sadržaj fajla `arhitektura_deploy` (privatni ključ) |
 | `DEPLOY_KNOWN_HOSTS` | izlaz komande `ssh-keyscan -t ed25519 IP_SERVERA` |
 | `DEPLOY_PORT` | samo ako SSH nije na portu 22 |

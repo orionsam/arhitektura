@@ -7,7 +7,7 @@ set -euo pipefail
 DOMAIN="${1:?Prvi argument: domen, npr. arhitektura.tvojdomen.rs}"
 PUBKEY="${2:?Drugi argument: javni SSH ključ za GitHub deploy}"
 DIR=/var/www/arhitektura
-USER_NAME=deploy
+USER_NAME=arhitektura   # poseban korisnik bez sudo prava; sme samo da piše u $DIR
 
 apt-get update -y
 apt-get install -y nginx rsync certbot python3-certbot-nginx
