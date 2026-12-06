@@ -43,4 +43,4 @@ jobs:
           USER: ${{ secrets.DEPLOY_USER }}
           PORT: ${{ secrets.DEPLOY_PORT || '22' }}
         run: |
-          rsync -rlvz --delete --chmod=D755,F644 -e "ssh -p $PORT" public/ "$USER@$HOST:/var/www/mapa-drzave/"
+          rsync -rlvz --delete --chmod=D755,F644 -e "ssh -p $PORT" public/ "$USER@$HOST:/var/www/arhitektura/"

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Jednokratna priprema Hetzner servera (Ubuntu/Debian). Pokreni kao root:
-#   bash setup-server.sh mapa.tvojdomen.rs "ssh-ed25519 AAAA... github-deploy"
+#   bash setup-server.sh arhitektura.tvojdomen.rs "ssh-ed25519 AAAA... github-deploy"
 # Drugi argument je JAVNI deo deploy ključa (vidi deploy/README.md).
 set -euo pipefail
 
-DOMAIN="${1:?Prvi argument: domen, npr. mapa.tvojdomen.rs}"
+DOMAIN="${1:?Prvi argument: domen, npr. arhitektura.tvojdomen.rs}"
 PUBKEY="${2:?Drugi argument: javni SSH ključ za GitHub deploy}"
-DIR=/var/www/mapa-drzave
+DIR=/var/www/arhitektura
 USER_NAME=deploy
 
 apt-get update -y
@@ -23,8 +23,8 @@ chown "$USER_NAME:$USER_NAME" "$AUTH" && chmod 600 "$AUTH"
 
 # nginx
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-sed "s/DOMEN/$DOMAIN/" "$SCRIPT_DIR/nginx-mapa.conf" > /etc/nginx/sites-available/mapa-drzave
-ln -sf /etc/nginx/sites-available/mapa-drzave /etc/nginx/sites-enabled/mapa-drzave
+sed "s/DOMEN/$DOMAIN/" "$SCRIPT_DIR/nginx-arhitektura.conf" > /etc/nginx/sites-available/arhitektura
+ln -sf /etc/nginx/sites-available/arhitektura /etc/nginx/sites-enabled/arhitektura
 nginx -t && systemctl reload nginx
 
 # Firewall, ako je ufw uključen

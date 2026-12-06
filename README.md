@@ -1,4 +1,4 @@
-# Mapa nadležnosti: Novi Beograd (v0.2, nacrt)
+# Arhitektura: mapa nadležnosti države (v0.2, nacrt)
 
 Model države kao sistemske arhitekture. Problem građanina se rutira kroz organe kao „bug“ kroz sistem.
 
